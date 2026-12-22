@@ -270,8 +270,8 @@ function aPlay(id){const b=aBar(),a=AU.el;
  b.classList.add('on');document.body.classList.add('hasp');
  load(id,+(localStorage.getItem(AKEY+id)||0));a.play().catch(()=>{});
  if('mediaSession' in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:'Chapter '+id+': '+C[id].title.replace(/<[^>]+>/g,''),artist:'Gladiator',album:'Penguin Readers'})}catch(_){}}
-function syncCards(){document.querySelectorAll('[data-a=aplay]').forEach(x=>{const id=x.dataset.ch,cur=AU.ch==id,pos=+(localStorage.getItem(AKEY+id)||0);
- x.textContent=x.classList.contains('sm')?(cur&&!AU.el.paused?'Pause':'Play the chapter'):(cur&&!AU.el.paused?'Pause':pos>5?'Continue listening':'Listen to Chapter '+id)})}
+function syncCards(){document.querySelectorAll('[data-a=aplay]').forEach(x=>{const id=x.dataset.ch,cur=AU.ch==id,play=cur&&AU.el&&!AU.el.paused,pos=+(localStorage.getItem(AKEY+id)||0);
+ x.textContent=play?'Pause':x.dataset.l?x.dataset.l:x.classList.contains('sm')?'Play the chapter':pos>5?'Continue listening':'Listen to Chapter '+id;x.classList.toggle('playing',play)})}
 /* ---------- teacher area ---------- */
 let TD=null,TVIEW='first',TQ='';
 const SKILL={while:'Listening',after:'Understanding',vocab:'Vocabulary',grammar:'Grammar',review:'Reviews',test:'Final test',before:'Before listening'};
@@ -408,15 +408,16 @@ function tBook(){return `<h1>Answer keys</h1><p class="lead" style="font-size:19
 function searchRes(){if(!TQ.trim())return '';const w=TQ.toLowerCase().trim().split(/\s+/);const r=EXLIST.filter(e=>w.every(x=>STXT[e.id].includes(x))).slice(0,40);
  return r.length?`<ul class="feed">${r.map(e=>`<li><button class="link" data-go="t/ex/${e.id}">${exName(e)}: ${f(e.t)}</button> <span class="muted">${SECNAME[secOf[e.id]]}, ${TYNAME[e.ty].toLowerCase()}</span></li>`).join('')}</ul>`:'<p class="muted">No tasks match.</p>'}
 function tChapter(id){const c=C[id],k=ORDER.indexOf(id);
- return crumbs([['t/book','Answer keys'],['',f(chFull(id))]])+`<div class="kh"><h1>${/^\d/.test(id)?`<span class="num">${id}</span>`:''}${f(c.title)}</h1><div class="pn">${/^\d+$/.test(id)?`<button class="btn q" data-go="t/text/${id}">Read the chapter</button>`:''}<button class="btn q" data-a="print">Print</button></div></div>
+ return crumbs([['t/book','Answer keys'],['',f(chFull(id))]])+`<div class="kh"><h1>${/^\d/.test(id)?`<span class="num">${id}</span>`:''}${f(c.title)}</h1><div class="pn">${/^\d+$/.test(id)?`<button class="btn" data-a="aplay" data-ch="${id}">Listen to Chapter ${id}</button><button class="btn q" data-go="t/text/${id}">Read the chapter</button>`:''}<button class="btn q" data-a="print">Print</button></div></div>
  <p class="intro">${f(c.intro)}</p>
  <nav class="chips">${c.secs.filter(s=>s.ex.length).map(s=>`<button data-j="${s.k}">${SECNAME[s.k]}</button>`).join('')}${c.words&&c.words.length?'<button data-j="words">Word list</button>':''}</nav>
  ${c.notes&&c.notes.length?`<div class="notes"><h2>Teaching notes</h2><ul>${c.notes.map(n=>`<li>${f(n)}</li>`).join('')}</ul></div>`:''}
- ${c.secs.map(s=>`<h2 id="s-${s.k}">${SECNAME[s.k]}${s.k=='grammar'?': '+f(c.grammar[0].toLowerCase()+c.grammar.slice(1)):''}</h2>${s.box?`<div class="gbox"><h4>${f(s.box.t)}</h4><ul>${s.box.i.map(x=>`<li>${f(x)}</li>`).join('')}</ul></div>`:''}${s.ex.map(e=>keyBlock(e,true)).join('')}`).join('')}
+ ${c.secs.map(s=>`<h2 id="s-${s.k}"${s.k=='while'&&/^\d+$/.test(id)?' class="hw"':''}>${SECNAME[s.k]}${s.k=='grammar'?': '+f(c.grammar[0].toLowerCase()+c.grammar.slice(1)):''}${s.k=='while'&&/^\d+$/.test(id)?`<button class="btn q sm" data-a="aplay" data-ch="${id}">Play the chapter</button>`:''}</h2>${s.box?`<div class="gbox"><h4>${f(s.box.t)}</h4><ul>${s.box.i.map(x=>`<li>${f(x)}</li>`).join('')}</ul></div>`:''}${s.ex.map(e=>keyBlock(e,true)).join('')}`).join('')}
  ${c.words&&c.words.length?`<h2 id="s-words">Word list</h2><div class="tw"><table class="tt wl"><thead><tr><th>Phrase</th><th>Meaning</th><th>Russian</th></tr></thead><tbody>${c.words.map(([a,b,r])=>`<tr><td><b>${f(a)}</b></td><td>${f(b)}</td><td lang="ru">${f(r)}</td></tr>`).join('')}</tbody></table></div>`:''}
  <div class="nav">${k?`<button class="btn q" data-go="t/book/${ORDER[k-1]}">Previous: ${f(C[ORDER[k-1]].title)}</button>`:'<span></span>'}${k<ORDER.length-1?`<button class="btn" data-go="t/book/${ORDER[k+1]}">Next: ${f(C[ORDER[k+1]].title)}</button>`:''}</div>`}
 
 /* ---------- 4. one task: key + whole group ---------- */
+function listenFor(id){const ch=id.split('-')[0];return /^\d+$/.test(ch)&&secOf[id]=='while'?ch:''}
 function tTask(id){const e=E[id];if(!e)return '<p>Task not found.</p>';const i=EXLIST.indexOf(e),pv=EXLIST[i-1],nx=EXLIST[i+1];
  const who=TD.students.filter(s=>s.rows[id]),x=TD.ex[id];
  let body='';
@@ -433,7 +434,7 @@ function tTask(id){const e=E[id];if(!e)return '<p>Task not found.</p>';const i=E
   ${who.map(s=>{const r=s.rows[id],A=TVIEW=='first'?r.first_answers:r.answers,on=TVIEW=='first'?!!r.first_at:true;
    return `<tr><td><button class="link" data-go="t/s/${s.id}/${id}">${q(s.name)}</button>${r.shown?' <span class="muted small" title="Opened the correct answers">(saw key)</span>':''}</td><td class="nr">${TVIEW=='first'?(r.first_at?r.first_score+'/'+r.first_total:'<span class="muted">not checked</span>'):(r.done?r.score+'/'+r.total:'<span class="muted">not checked</span>')}</td>${fs.map(fl=>{const v=on&&A?A[fl.k]:null,ok=v!=null&&v!==''&&fl.ok(v);return `<td class="${v==null||v===''?'':ok?'ok':'no'}">${on&&A?shown(e,fl,v):''}</td>`}).join('')}</tr>`}).join('')}</tbody></table></div>`}
  return crumbs([['t/book','Answer keys'],['t/book/'+e.ch,f(chFull(e.ch))],['',`Task ${e.n}`]])+
- `<div class="kh"><h1 style="font-size:32px">${f(e.t)}</h1><div class="pn">${pv?`<button class="btn q sm" data-go="t/ex/${pv.id}" aria-label="Previous task">←</button>`:''}${nx?`<button class="btn q sm" data-go="t/ex/${nx.id}" aria-label="Next task">→</button>`:''}</div></div>
+ `<div class="kh"><h1 style="font-size:32px">${f(e.t)}</h1><div class="pn">${listenFor(id)?`<button class="btn sm" data-a="aplay" data-ch="${listenFor(id)}" data-l="Play Chapter ${listenFor(id)}">Play Chapter ${listenFor(id)}</button>`:''}${pv?`<button class="btn q sm" data-go="t/ex/${pv.id}" aria-label="Previous task">←</button>`:''}${nx?`<button class="btn q sm" data-go="t/ex/${nx.id}" aria-label="Next task">→</button>`:''}</div></div>
  <p class="muted" style="margin-top:2px">${exName(e)}, ${SECNAME[secOf[id]].toLowerCase()}</p>
  ${e.ty!='talk'?`<div class="kpis"><div><strong>${who.length}</strong><span>${who.length==1?'student has':'students have'} answered</span></div>${AUTO(e)?`<div><strong>${x&&x.p!=null?x.p+'%':'none'}</strong><span>right on the first try</span></div><div><strong>${x?x.peek:0}</strong><span>opened the key</span></div>`:''}</div>`:''}
  <h2>Key</h2>${keyBlock(e,false)}<h2>The group</h2>${body}`}
@@ -458,7 +459,7 @@ async function tRender(id){const p=id.split('/');let sec='t',html;
  else if(p[1]=='invite'){sec='t/invite';html=tInvite()}
  else if(p[1]=='text'){sec='t/text';if(p[2]&&/^\d+$/.test(p[2])&&C[p[2]]){tnav(sec);if(!TXT[p[2]])app.innerHTML='<p class="muted">Loading the chapter…</p>';html=await tText(p[2]);if(decodeURIComponent(location.hash.slice(1))!==id)return}else html=tTexts()}
  else html=tHome();
- tnav(sec);const y=scrollY;app.innerHTML=html;if(p[1]=='s'&&p[3])scrollTo(0,y)}
+ tnav(sec);const y=scrollY;app.innerHTML=html;syncCards();if(p[1]=='s'&&p[3])scrollTo(0,y)}
 document.addEventListener('input',e=>{if(e.target.id=='tsearch'){TQ=e.target.value;document.getElementById('tres').innerHTML=searchRes();document.getElementById('tch').hidden=!!TQ.trim()}});
 document.addEventListener('change',e=>{if(e.target.name=='tview'){TVIEW=e.target.value;const y=scrollY;tRender(decodeURIComponent(location.hash.slice(1))).then(()=>scrollTo(0,y))}});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-copy]');if(!b)return;const t=b.dataset.copy,old=b.textContent;
@@ -473,7 +474,7 @@ async function getText(n){if(TXT[n])return TXT[n];
 function tTexts(){const ids=ORDER.filter(x=>/^\d+$/.test(x));
  return `<h1>Chapter texts</h1><p class="lead" style="font-size:19px">The full text of every chapter, with the topic vocabulary marked. Words and phrases used in the tasks are highlighted, and each one links to the tasks where it appears. Only teachers can open these pages.</p>
  <div class="tw"><table class="tt"><thead><tr><th>Chapter</th><th class="nr">Topic phrases</th><th class="nr">Key words</th><th></th></tr></thead><tbody>${ids.map(id=>{const c=C[id],kw=c.secs.filter(s=>s.k=='before').flatMap(s=>s.ex).filter(e=>e.ty=='match').reduce((a,e)=>a+e.items.length,0);
-  return `<tr class="click" data-go="t/text/${id}"><td><span class="num">${id}</span>${f(c.title)}</td><td class="nr">${(c.words||[]).length}</td><td class="nr">${kw}</td><td class="nr"><button class="btn q sm" data-go="t/text/${id}">Read</button></td></tr>`}).join('')}</tbody></table></div>`}
+  return `<tr class="click" data-go="t/text/${id}"><td><span class="num">${id}</span>${f(c.title)}</td><td class="nr">${(c.words||[]).length}</td><td class="nr">${kw}</td><td class="nr"><span class="pn" style="justify-content:flex-end"><button class="btn q sm" data-a="aplay" data-ch="${id}" data-l="Listen" aria-label="Listen to Chapter ${id}">Listen</button><button class="btn q sm" data-go="t/text/${id}">Read</button></span></td></tr>`}).join('')}</tbody></table></div>`}
 function segHTML(s,T){return s.map(g=>typeof g=='string'?q(g):`<mark class="tv${T[g[1]].k=='k'?' kw':''}" data-tv="${g[1]}" tabindex="0" role="button" aria-label="${q(g[0])}: ${q(T[g[1]].m)}">${q(g[0])}</mark>`).join('')}
 function exLabel(id){const e=E[id];if(!e)return id;const ch=id.split('-')[0];return (/^\d/.test(ch)?'Ch '+ch:C[ch]?{R1:'Review 1',R2:'Review 2',R3:'Review 3',FT:'Final test'}[ch]:ch)+', task '+e.n}
 function termHTML(x,i){return `<li id="tv${i}" class="${x.k=='k'?'kw':''}"><button class="tvh" data-tvgo="${i}" aria-label="Show ${q(x.t)} in the text">${q(x.t)}<span class="muted">${x.c?(x.c>1?' ×'+x.c:''):' · not in the text'}</span></button>
@@ -629,7 +630,7 @@ async function render(){const id=decodeURIComponent(location.hash.slice(1));
  if(id=='teacher'||id.startsWith('teacher/')){history.replaceState(null,'','#t');return render()}
  if(id=='t'||id.startsWith('t/')){if(PROF.role!='teacher'){location.hash='';return}return tRender(id)}
  document.body.classList.remove('wide');
- app.innerHTML=C[id]?chap(id):home();document.querySelectorAll('[data-bank]').forEach(used)}
+ app.innerHTML=C[id]?chap(id):home();syncCards();document.querySelectorAll('[data-bank]').forEach(used)}
 function go(id){const keep=id.startsWith('t/s/')&&id.split('/').length==4,cur=location.hash.slice(1),same=keep&&cur.startsWith('t/s/')&&cur.split('/').length==4&&cur.split('/')[2]==id.split('/')[2];if(cur===id){render()}else{try{history[same?'replaceState':'pushState'](null,'','#'+id)}catch(e){location.hash=id}render()}if(!keep){scrollTo(0,0);app.focus({preventScroll:true})}}
 addEventListener('popstate',render);addEventListener('hashchange',render);
 function redraw(id){const o=document.getElementById('x'+id);const t=document.createElement('div');t.innerHTML=exHTML(E[id]);o.replaceWith(t.firstElementChild);const n=document.getElementById('x'+id),b=n.querySelector('[data-bank]');if(b)used(b);const a=n.querySelector('[data-a="check"]');if(a)a.focus({preventScroll:true})}
