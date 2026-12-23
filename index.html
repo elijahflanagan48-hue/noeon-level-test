@@ -26,7 +26,8 @@ h1{font-size:clamp(34px,6vw,50px);margin:0 0 10px}
 .intro{font:italic 400 20px/1.45 var(--hf);margin:0 0 26px;max-width:34em}
 h2{font-size:28px;margin:52px 0 22px;padding-top:14px;border-top:1.5px solid var(--p)}
 /* top bar */
-.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--r)}
+#top{position:sticky;top:0;z-index:20}
+.top{background:#fff;border-bottom:1px solid var(--r)}
 .top div{max-width:820px;margin:0 auto;padding:8px 22px;display:flex;gap:6px 18px;align-items:center;overflow-x:auto;white-space:nowrap}
 .top button{background:none;border:0;padding:7px 2px;color:var(--g)} .top button:hover{color:var(--p)} .top .home{color:var(--p);font-weight:600;margin-right:auto}
 /* arcade */
@@ -205,9 +206,9 @@ button,label,select,input,a,[role=button]{-webkit-tap-highlight-color:transparen
  body.tbar .tnav div{justify-content:flex-end;gap:4px 16px}
  body.tbar .tbrand{display:block;margin-right:auto;font:500 19px var(--hf);color:var(--p)}
  body.tbar .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:31;background:#fff;border-top:1px solid var(--r);padding:4px 4px env(safe-area-inset-bottom)}
- .tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--g);font:500 12px 'Source Sans 3',GSourceSans,sans-serif;padding:5px 0 6px;min-height:52px;border-radius:8px}
+ .tabbar button,.tabbar a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--g);font:500 12px 'Source Sans 3',GSourceSans,sans-serif;padding:5px 0 6px;min-height:52px;border-radius:8px}
  .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
- .tabbar button[aria-current=page]{color:var(--p);font-weight:700}
+ .tabbar [aria-current=page]{color:var(--p);font-weight:700}
  .tabbar button[aria-current=page] svg{stroke-width:2.2}
  body.tbar{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
  body.tbar .player{bottom:calc(62px + env(safe-area-inset-bottom));border-bottom:1px solid var(--r);padding-bottom:8px}
@@ -246,6 +247,36 @@ a.card:hover .cov{outline:3px solid var(--w);outline-offset:3px} .shut .cov{opac
 .mw{margin:0 0 44px;border-top:1px solid var(--r);padding-top:16px} .mwl{list-style:none;margin:0;padding:0} .mwl li{display:flex;gap:16px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--r);padding:9px 0} .mwl .tvr{color:var(--g)} .wst:empty{display:none}
 .tbrand.on{display:block;font:500 21px var(--hf);color:var(--p)} .tnav a.home{color:var(--p);font-weight:600;text-decoration:none;padding:7px 2px}
 @media(max-width:700px){body.root .tabbar{grid-template-columns:repeat(3,1fr)!important} .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px} .cov>span{padding:16px 14px;font-size:25px} .card b{font-size:16.5px} .acl li{flex-wrap:wrap} .ad{order:3;flex-basis:100%} .ad span{display:inline;margin-right:8px} .tnav a.home{padding:7px 0}}
+/* ===== teacher desk: list on the left, work on the right ===== */
+body.root main{max-width:1280px;padding-top:0} body.root .top div{max-width:1280px} .tnav a{color:var(--g);text-decoration:none;padding:7px 2px} .tnav a:hover{color:var(--p)} .tnav a[aria-current=page],.tnav button[aria-current=page]{color:var(--p);font-weight:600;box-shadow:inset 0 -2.5px 0 var(--p)} .tt .link{text-align:left}
+.tnav .tbrand.on{margin-right:14px}
+.desk{display:grid;grid-template-columns:264px minmax(0,1fr);gap:0 40px;align-items:start} .pane{padding-top:26px;min-width:0} .inst+.desk{margin-top:0} body.root .inst{margin-top:18px}
+.side{position:sticky;top:57px;max-height:calc(100vh - 57px);overflow:auto;padding:22px 16px 40px 0;border-right:1px solid var(--r);min-height:calc(100vh - 57px)} body.hasp .side{max-height:calc(100vh - 150px);min-height:0}
+.sth{font-size:27px;margin:0 0 12px} .bk{font:500 25px/1.2 var(--hf);color:var(--p);margin:0 0 2px 10px} .sback{margin:0 0 8px 10px;font-size:15px}
+#ssearch{width:100%;border:1px solid var(--g);border-radius:6px;padding:8px 11px;margin:0 0 10px;font-size:16px}
+.sl button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:8px 10px;color:var(--ink)} .sl button[hidden]{display:none} .sl button:hover{background:var(--t)} .sl b{display:block;font-weight:600;line-height:1.3} .sl span{font-size:15px;color:var(--g)}
+.les .sl button{display:flex;gap:9px;align-items:baseline} .sl .cn{flex:1;font-size:16px;color:inherit;line-height:1.3} .sl .n{width:1.3em;color:inherit;font-size:16px;flex:none} .sl .p{font-variant-numeric:tabular-nums}
+.sl button[aria-current]{background:var(--p);color:#fff} .sl button[aria-current] span{color:#fff}
+.whos{display:flex;align-items:center;gap:9px;color:var(--g)} .whos select{font-weight:600;color:var(--ink);border:1.5px solid var(--p);border-radius:6px;min-height:38px;padding:3px 8px;max-width:15em} .mob{display:none} .back{display:none}
+.acl.one{margin:0 0 4px} .acl.one li{border:0;padding:4px 0} .acl.one b{font-weight:600} .acl.one .as{display:none}
+.stline{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--t);padding:13px 16px;margin:0 0 18px} .stline>span{flex:1 1 18em}
+.chh,.chr{display:grid;grid-template-columns:minmax(0,1fr) 92px 84px 158px;gap:4px 16px;align-items:center;border-bottom:1px solid var(--r)} .chh{color:var(--g);font-size:14px;font-weight:600;padding:6px 0;border-color:var(--p)} .chr{min-height:52px} .chr a{display:flex;color:var(--ink);text-decoration:none;padding:13px 0;font-weight:600} .chr a:hover{color:var(--p);text-decoration:underline;text-underline-offset:3px} .chr .num{flex:none;width:1.7em;margin:0;font:500 19px/1.3 var(--hf);color:var(--p)} .chr .cd,.chr .cf{font-variant-numeric:tabular-nums} .ct{display:flex;align-items:center;gap:10px}
+.lact{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:0 0 4px} .lact .btn.q{margin-left:auto} .tsw{display:flex;align-items:center;gap:10px}
+.res{font-weight:600;font-size:16px;color:var(--p);white-space:nowrap} .res.ok{color:var(--ok)} .res.no{color:var(--no)} .res.muted{color:var(--g);font-weight:400}
+.ans td{vertical-align:top} .ans .it{min-width:12em;max-width:30em} .ans .ka{background:none;padding:0} .kx .tw{margin-bottom:8px} .gb{margin:0 0 22px} .gb ul{margin:8px 0 0;padding:0 0 0 18px;color:var(--ink)} .tn{padding-left:20px;max-width:46em} .tn li{margin-bottom:10px} h2.plain{border:0;padding:0;margin:0}
+.chips.stick{position:sticky;top:57px;z-index:4;background:#fff;padding:10px 0;margin:0;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none} .chips [aria-current]{background:var(--p);border-color:var(--p);color:#fff} .desk h2[id]{margin-top:30px} .desk h2[id],.desk .kx{scroll-margin-top:52px} .les .rd{grid-template-columns:minmax(0,1fr) 290px;gap:32px}
+/* ===== student: sections of a chapter ===== */
+.top .secs{position:relative;display:flex;gap:4px 18px;overflow-x:auto;scrollbar-width:none;min-width:0} .top .secs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none} .secs button{flex:none} .secs [aria-current]{color:var(--p);font-weight:600;box-shadow:inset 0 -2.5px 0 var(--p)} .top .sht{display:none} .top .home{flex:none}
+.tick{width:15px;height:15px;fill:none;stroke:var(--ok);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin:0 3px}
+.smap{margin:0 0 26px} .smap div{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px} .smap [data-j]{text-align:left;background:var(--t);border:1px solid transparent;border-radius:6px;padding:9px 12px;min-height:58px} .smap [data-j]:hover{border-color:var(--p)} .smap b{display:block;font-weight:600;color:var(--p);line-height:1.3} .smap span{font-size:15px;color:var(--g)} .smap .dn span{color:var(--ok)} .smap .dn .tick{margin-left:0} .smap>.btn{margin-top:14px}
+#mw{scroll-margin-top:6px}
+@media(max-width:1000px){.desk{grid-template-columns:220px minmax(0,1fr);gap:0 26px} .les .rd{grid-template-columns:1fr}.les .tvp{position:static;max-height:none}}
+@media(max-width:700px){body.root main{padding-top:0} .desk{display:block} .pane{padding-top:16px} .side{position:static;max-height:none!important;min-height:0;border:0;padding:14px 0 0;overflow:visible} .nosel .pane{display:none} .has .side{display:none} .back{display:inline-block}
+ .les .side .sl{display:none} .les .bk{margin:0} .les .sback{margin:0 0 4px} .les .mob{display:grid;grid-template-columns:1fr 1fr;gap:12px} .mob .whos{display:block;font-size:14px} .mob .whos select{display:block;width:100%;max-width:none;min-height:44px;margin-top:3px;font-size:16px} .tnav .whos{display:none} .tnav .tbrand.on{margin-right:auto}
+ .sl button{min-height:52px;border-bottom:1px solid var(--r);border-radius:0} .nosel .sl button[aria-current]{background:none;color:var(--ink)} .nosel .sl button[aria-current] span{color:var(--g)}
+ .chh{display:none} .chr{grid-template-columns:auto auto minmax(0,1fr);padding:2px 0 6px;gap:0 14px} .chr .cn{grid-column:1/-1} .chr a{padding:10px 0 2px} .chr .cd,.chr .cf{font-size:15px;color:var(--g);padding-left:0} .chr .cd::after{content:' checked'} .chr .cf::after{content:' first try'} .chr .cd:has(.muted)::after,.chr .cf:has(.muted)::after{content:''} .chr .cd:has(.muted),.chr .cf:has(.muted){visibility:hidden} .ct{justify-content:flex-end}
+ .lact .btn.q{margin-left:0} .ctabs{overflow-x:auto;white-space:nowrap;gap:20px;scrollbar-width:none} .chips.stick{top:50px;margin:0 -16px;padding:8px 16px} .top .lng{display:none} .top .sht{display:inline;font-size:18px} .smap div{grid-template-columns:1fr 1fr} .smap b{font-size:16px} .smap [data-j]{padding:8px 10px} .smap span{font-size:14.5px}}
+@media print{.side,.lact,.chips{display:none!important}.desk{display:block}}
 @media print{.who,.ctabs,.mw,.wpop{display:none!important}}
 </style></head><body>
 <div id="top"></div><div id="sync" class="sync" aria-live="polite"></div><main id="app" tabindex="-1" style="outline:none"></main>
@@ -433,10 +464,6 @@ const TICON={t:'<path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/>'
  't/book':'<path d="M9 12l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/>',
  't/text':'<path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z"/><path d="M12 5.5V19"/>',
  't/invite':'<circle cx="10" cy="8" r="3.5"/><path d="M3 20c0-3.6 3-6.5 7-6.5 1.5 0 2.9.4 4 1.1M18 14v6M15 17h6"/>'};
-function tnav(cur){document.body.classList.remove('root');document.body.classList.add('wide','tbar');
- const it=[['t','Overview'],['t/students','Students'],['t/book','Answer keys'],['t/text','Chapter texts'],['t/access','Access']],sh={'t/book':'Keys','t/text':'Texts'};
- document.getElementById('top').innerHTML=`<nav class="top tnav" aria-label="Teacher"><div><a class="home" href="/#t/lib">All books</a><span class="tbrand">${f(B.title)}</span>${it.map(([g,l])=>`<button class="ti" data-go="${g}" ${cur==g?'aria-current="page"':''}>${l}</button>`).join('')}<span class="sp"></span><button data-go="">Student view</button><button data-a="out">Sign out</button></div></nav>
- <nav class="tabbar" aria-label="Teacher sections">${it.map(([g,l])=>`<button data-go="${g}" ${cur==g?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${TICON[g]||TICON['t/invite']}</svg><span>${sh[g]||l}</span></button>`).join('')}</nav>`}
 const crumbs=a=>`<p class="crumbs">${a.map(([g,l],i)=>i<a.length-1?`<button class="link" data-go="${g}">${l}</button>`:`<span>${l}</span>`).join(' <span class="muted">/</span> ')}</p>`;
 const pctTxt=p=>p==null?'<span class="muted">no answers</span>':meter(p)+p+'%';
 
@@ -448,9 +475,9 @@ function tHome(){const T=TD,act=T.students.filter(s=>s.last),idle=T.students.fil
  const hard=Object.entries(T.ex).filter(([id,x])=>x.n&&!STAR(E[id])).map(([id,x])=>({id,...x})).sort((a,b)=>a.p-b.p||b.n-a.n).slice(0,6);
  const skills={};act.forEach(s=>Object.entries(s.skills).forEach(([k,v])=>{(skills[k]=skills[k]||[0,0])[0]+=v[0];skills[k][1]+=v[1]}));
  const tests=act.filter(s=>s.test!=null);
- return `<h1>Overview</h1>${installHint()}
+ return `<h1>Overview</h1>
  <div class="kpis"><div><strong>${T.students.length}</strong><span>${T.students.length==1?"student has":"students have"} this book</span></div><div><strong>${act.length}</strong><span>have started</span></div><div><strong>${week}</strong><span>active this week</span></div><div><strong>${tests.length}</strong><span>took the final test</span></div></div>
- ${T.students.length?'':`<div class="note">Nobody has this book yet. Open it for your students in <button class="link" data-go="t/access">Access</button>.</div>`}
+ ${T.students.length?'':`<div class="note">Nobody has this book yet. Open it below, in “Who has this book”.</div>`}
  <div class="cols">
  <section><h2>Latest activity</h2>${recent.length?`<ul class="feed">${recent.map(({s,r})=>{const e=E[r.ex_id];return `<li><button class="link" data-go="t/s/${s.id}/${e.id}">${q(s.name)}</button> ${e.ty=='open'?'wrote answers in':r.done?'checked':'worked on'} <button class="link" data-go="t/ex/${e.id}">${exName(e)}</button>${r.done&&r.score!=null?` <span class="nr">${r.score}/${r.total}</span>`:''} <span class="muted">${when(r.updated_at)}</span></li>`}).join('')}</ul>`:'<p class="muted">Nothing yet.</p>'}</section>
  <section><h2>Needs attention</h2>
@@ -463,39 +490,17 @@ function tHome(){const T=TD,act=T.students.filter(s=>s.last),idle=T.students.fil
  <p><button class="btn q" data-a="trefresh">Refresh</button> <span class="muted small">Updated ${when(new Date(T.at).toISOString())}</span></p>`}
 
 /* ---------- 2. students ---------- */
-function tStudents(){const T=TD,act=T.students.filter(s=>s.last),idle=T.students.filter(s=>!s.last);
- return `<h1>Students</h1>
- ${act.length?`<div class="tw"><table class="tt"><thead><tr><th>Student</th><th>Tasks checked</th><th>First try</th><th>Written answers</th><th>Final test</th><th>Last active</th></tr></thead><tbody>
- ${act.map(s=>`<tr class="click" data-go="t/s/${s.id}" tabindex="0"><td class="nm">${q(s.name)}</td><td class="nr">${meter(pct(s.done,AUTOS.length))}${s.done} of ${AUTOS.length}</td><td class="nr">${s.acc==null?'<span class="muted">none</span>':s.acc+'%'}</td><td class="nr">${s.written||'<span class="muted">none</span>'}</td><td class="nr">${s.test==null?'<span class="muted">not taken</span>':s.test+' / '+FTN()}</td><td class="nr">${when(s.last)}<br><span class="muted">${chName(s.lastCh)}</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Nobody has started yet.</p>'}
- ${idle.length?`<h2>Not started yet</h2><p>${idle.map(s=>`<button class="link" data-go="t/s/${s.id}">${q(s.name)}</button>`).join(', ')}</p>`:''}`}
+function tStudents(){const T=TD,act=T.students.filter(s=>s.last);
+ return `${act.length?`<h2>Students</h2><div class="tw"><table class="tt"><thead><tr><th>Student</th><th>Tasks checked</th><th>First try</th><th>Written answers</th><th>Final test</th><th>Last active</th></tr></thead><tbody>
+ ${act.map(s=>`<tr class="click" data-go="t/s/${s.id}" tabindex="0"><td class="nm">${q(s.name)}</td><td class="nr">${meter(pct(s.done,AUTOS.length))}${s.done} of ${AUTOS.length}</td><td class="nr">${s.acc==null?'<span class="muted">none</span>':s.acc+'%'}</td><td class="nr">${s.written||'<span class="muted">none</span>'}</td><td class="nr">${s.test==null?'<span class="muted">not taken</span>':s.test+' / '+FTN()}</td><td class="nr">${when(s.last)}<br><span class="muted">${chName(s.lastCh)}</span></td></tr>`).join('')}</tbody></table></div>`:''}`}
 function cls(r){if(!r||!r.first_at||!r.first_total)return r&&r.done?'c2':'';const p=r.first_score/r.first_total;return p>=.8?'c3':p>=.5?'c2':'c1'}
 const LEGEND=`<div class="legend"><span><i class="cell c3"></i>80% or more on the first try</span><span><i class="cell c2"></i>50 to 79%</span><span><i class="cell c1"></i>under 50%</span><span><i class="cell"></i>not checked</span><span><i class="cell op has"></i>written answer</span><span><i class="cell sx"></i>star task (optional)</span></div>`;
-function tStudent(uid,ex){const s=TD.students.find(x=>x.id==uid);if(!s)return crumbs([['t/students','Students'],['','Not found']])+'<p>This student is not linked to you.</p>';
- const sk=['Listening','Understanding','Vocabulary','Grammar','Reviews','Final test'].filter(k=>s.skills[k]);
- return crumbs([['t/students','Students'],['',q(s.name)]])+`<div class="kh"><h1>${q(s.name)}</h1><a class="btn q" href="/#t/s/${uid}/${BOOK}">Books and texts</a></div>
- <div class="kpis"><div><strong>${s.done}</strong><span>of ${AUTOS.length} tasks checked</span></div><div><strong>${s.acc==null?'none':s.acc+'%'}</strong><span>right on the first try</span></div><div><strong>${s.written}</strong><span>written answers</span></div><div><strong>${s.test==null?'none':s.test+' / '+FTN()}</strong><span>final test${s.testFirst!=null&&s.testFirst!==s.test?` (first try: ${s.testFirst})`:''}</span></div><div><strong style="font-size:24px">${s.last?when(s.last):'never'}</strong><span>last active</span></div></div>
- ${sk.length?`<div class="tw"><table class="tt"><tbody>${sk.map(k=>`<tr><td>${k}</td><td class="nr">${pctTxt(pct(...s.skills[k]))}</td></tr>`).join('')}</tbody></table></div>`:''}
- <h2>Tasks</h2><p class="small" style="margin-top:-8px">Choose a task to see this student’s answers next to the key.</p>${LEGEND}
- <div class="tw"><table class="tt grid"><tbody>${ORDER.map(id=>{const es=C[id].secs.flatMap(x=>x.ex).filter(e=>e.ty!='talk');
-  return `<tr><td style="width:12em">${f(chFull(id))}</td><td><div class="cells">${es.map(e=>{const r=s.rows[e.id],op=e.ty=='open',has=op&&r&&Object.values(r.answers||{}).some(v=>String(v).trim());
-   const lab=op?(has?'written answer':'no written answer'):r&&r.first_at?`first try ${r.first_score} of ${r.first_total}`:'not checked';
-   return `<button class="cell ${op?'op'+(has?' has':''):cls(r)}${STAR(e)?' sx':''}" data-go="t/s/${uid}/${e.id}" title="${q(e.t)}: ${lab}" aria-label="Task ${e.n}, ${q(e.t)}: ${lab}" ${ex==e.id?'aria-current="true"':''}>${e.n}</button>`}).join('')}</div>${ex&&E[ex]&&E[ex].ch==id?tEx(s,ex):''}</td></tr>`}).join('')}</tbody></table></div>`}
 function shown(e,x,v){if(v==null||v==='')return '<span class="muted">empty</span>';const it=e.items[x.i];let t=v;
  if(x.k.includes('.')){const g=it.s[+x.k.split('.')[1]];if(g.o)t=g.o[v]}
  else if(e.ty=='tfn')t=['T','F','NS'][v];else if(e.ty=='class')t=e.opts[v];else if(e.ty=='mc')t=it.o[v];else if(e.ty=='match')t=L[v];
  return f(t==null?v:t)}
 function prompt(e,x){const i=x.i,it=e.items[i];if(e.ty=='order')return f(e.items[e.shown[i]].q);if(e.ty=='match')return f(it.l);
  if(it.s){const j=x.k.includes('.')?+x.k.split('.')[1]:-1;return (it.q?f(it.q)+'<br>':'')+it.s.map((g,n)=>typeof g=='string'?f(g):n===j?'<b class="gp">?</b>':'…').join('')}return f(it.q)}
-function tEx(s,id){const e=E[id],r=s.rows[id];
- const head=`<div class="det"><h4>Task ${e.n}: ${f(e.t)}</h4><p class="small" style="margin:0 0 12px">${f(e.ins)} <button class="link" data-go="t/ex/${id}">Key and the whole group</button></p>`;
- if(!r)return head+'<p>Not started.</p></div>';
- if(e.ty=='open')return head+e.items.map((it,i)=>`<p style="margin:0"><b>${i+1}.</b> ${f(it.q)}</p><div class="wrt">${(r.answers||{})[i]&&String(r.answers[i]).trim()?q(r.answers[i]):'<span class="muted">no answer</span>'}</div>${it.x?`<p class="x">Sample: ${f(it.x)}</p>`:''}`).join('')+`<p class="small">Saved ${when(r.updated_at)}.</p></div>`;
- const fs=fields(e),fa=r.first_answers||{},la=r.answers||{};
- const meta=[r.first_at?`First try: <b>${r.first_score} of ${r.first_total}</b>, ${when(r.first_at)}`:'Not checked yet',r.done&&r.score!=null?`Latest: <b>${r.score} of ${r.total}</b>`:'',r.attempts>1?`${r.attempts} checks`:'',r.shown?'Has opened the correct answers':''].filter(Boolean).join('. ');
- return head+`<p style="margin:0 0 10px">${meta}.</p><div class="tw" style="margin:0"><table class="tt"><thead><tr><th>#</th><th>Item</th><th>First try</th><th>Latest</th><th>Key</th></tr></thead><tbody>
- ${fs.map(x=>{const a=fa[x.k],b=la[x.k],okA=a!=null&&a!==''&&x.ok(a),okB=b!=null&&b!==''&&x.ok(b);
-  return `<tr><td class="nr">${x.i+1}</td><td style="max-width:22em">${prompt(e,x)||''}</td><td class="${r.first_at?(okA?'ok':'no'):''}">${r.first_at?shown(e,x,a):''}</td><td class="${r.done?(okB?'ok':'no'):''}">${shown(e,x,b)}</td><td>${f(x.ans)}</td></tr>`}).join('')}</tbody></table></div></div>`}
-
 /* ---------- 3. answer keys ---------- */
 const ka=a=>`<b class="ka">${a.map(f).join('<span class="alt"> / </span>')}</b>`;
 const X=it=>it.x?`<div class="x">${f(it.x)}</div>`:'';
@@ -518,26 +523,11 @@ function bankLine(e){if(!e.bank)return '';const ans=new Set(e.items.flatMap(it=>
  return `<p class="bank">${e.bank.map(w=>ans.has(norm(w))?`<span>${f(w)}</span>`:`<span class="wo" title="Extra word">${f(w)}</span>`).join('')}</p>`}
 function statBadge(e){const x=TD&&TD.ex[e.id];if(!x)return `<span class="muted small">no answers yet</span>`;
  return `<span class="small">${x.p!=null?x.p+'% right on the first try, ':''}${x.touched} ${x.touched==1?'student':'students'}</span>`}
-function keyBlock(e,link){return `<section class="kx" id="k${e.id}"><div class="kh"><h3><span>${e.n}</span>${f(e.t)}${STAR(e)?STARH:''}</h3>${link?`<button class="btn q sm" data-go="t/ex/${e.id}">Group answers</button>`:''}</div>
+function keyBlock(e,link){return `<section class="kx" id="k${e.id}"><div class="kh"><h3><span>${e.n}</span>${f(e.t)}${STAR(e)?STARH:''}</h3>${link?`<button class="btn q sm" data-go="l/${e.ch}/all/task/${e.id}">Group answers</button>`:''}</div>
  <p class="ins">${f(e.ins)} <span class="muted">(${TYNAME[e.ty].toLowerCase()})</span>${link?'<br>'+statBadge(e):''}</p>${e.opts&&e.ty=='class'?`<p class="small muted">Options: ${e.opts.map(f).join(', ')}</p>`:''}${bankLine(e)}${keyItems(e)}</section>`}
 function searchText(e){return [e.t,e.ins,...e.items.map(it=>[it.q,it.l,it.r,it.x,...(it.s||[]).map(g=>typeof g=='string'?g:(g.a||g.o||[]).join(' '))].join(' '))].join(' ').toLowerCase()}
-function tBook(){return `<h1>Answer keys</h1><p class="lead" style="font-size:19px">The teacher’s book with every task, its correct answers and explanations. Choose a chapter or search for a task.</p>
- <label class="search"><span class="sr">Search all tasks</span><input id="tsearch" type="search" placeholder="Search all tasks: a word, a phrase, a task name" value="${q(TQ)}" autocomplete="off"></label>
- <div id="tres">${searchRes()}</div>
- <div class="tw" id="tch" ${TQ?'hidden':''}><table class="tt"><thead><tr><th>Chapter</th><th>Grammar</th><th>Tasks</th><th>Group, first try</th></tr></thead><tbody>
- ${ORDER.map(id=>{const es=C[id].secs.flatMap(s=>s.ex);let a=0,b=0;es.forEach(e=>{const x=TD&&TD.ex[e.id];if(x){a+=x.a;b+=x.b}});
-  return `<tr class="click" data-go="t/book/${id}" tabindex="0"><td class="nm">${f(chFull(id))}</td><td>${C[id].grammar?f(C[id].grammar):'<span class="muted">mixed</span>'}</td><td class="nr">${es.length}</td><td class="nr">${pctTxt(pct(a,b))}</td></tr>`}).join('')}</tbody></table></div>`}
 function searchRes(){if(!TQ.trim())return '';const w=TQ.toLowerCase().trim().split(/\s+/);const r=EXLIST.filter(e=>w.every(x=>STXT[e.id].includes(x))).slice(0,40);
  return r.length?`<ul class="feed">${r.map(e=>`<li><button class="link" data-go="t/ex/${e.id}">${exName(e)}: ${f(e.t)}</button> <span class="muted">${SECNAME[secOf[e.id]]}, ${TYNAME[e.ty].toLowerCase()}</span></li>`).join('')}</ul>`:'<p class="muted">No tasks match.</p>'}
-function tChapter(id){const c=C[id],k=ORDER.indexOf(id);
- return crumbs([['t/book','Answer keys'],['',f(chFull(id))]])+`<div class="kh"><h1>${/^\d/.test(id)?`<span class="num">${id}</span>`:''}${f(c.title)}</h1><div class="pn">${/^\d+$/.test(id)?`<button class="btn" data-a="aplay" data-ch="${id}">Listen to Chapter ${id}</button><button class="btn q" data-go="t/text/${id}">Read the chapter</button>`:''}<button class="btn q" data-a="print">Print</button></div></div>
- <p class="intro">${f(c.intro)}</p>
- <nav class="chips">${c.secs.filter(s=>s.ex.length).map(s=>`<button data-j="${s.k}">${SECNAME[s.k]}</button>`).join('')}${c.words&&c.words.length?'<button data-j="words">Word list</button>':''}</nav>
- ${c.notes&&c.notes.length?`<div class="notes"><h2>Teaching notes</h2><ul>${c.notes.map(n=>`<li>${f(n)}</li>`).join('')}</ul></div>`:''}
- ${c.secs.map(s=>`<h2 id="s-${s.k}"${s.k=='while'&&/^\d+$/.test(id)?' class="hw"':''}>${SECNAME[s.k]}${s.k=='grammar'?': '+f(c.grammar[0].toLowerCase()+c.grammar.slice(1)):''}${s.k=='while'&&/^\d+$/.test(id)?`<button class="btn q sm" data-a="aplay" data-ch="${id}">Play the chapter</button>`:''}</h2>${s.box?`<div class="gbox"><h4>${f(s.box.t)}</h4><ul>${s.box.i.map(x=>`<li>${f(x)}</li>`).join('')}</ul></div>`:''}${s.ex.map(e=>keyBlock(e,true)).join('')}`).join('')}
- ${c.words&&c.words.length?`<h2 id="s-words">Word list</h2><div class="tw"><table class="tt wl"><thead><tr><th>Phrase</th><th>Meaning</th><th>Russian</th></tr></thead><tbody>${c.words.map(([a,b,r])=>`<tr><td><b>${f(a)}</b></td><td>${f(b)}</td><td lang="ru">${f(r)}</td></tr>`).join('')}</tbody></table></div>`:''}
- <div class="nav">${k?`<button class="btn q" data-go="t/book/${ORDER[k-1]}">Previous: ${f(C[ORDER[k-1]].title)}</button>`:'<span></span>'}${k<ORDER.length-1?`<button class="btn" data-go="t/book/${ORDER[k+1]}">Next: ${f(C[ORDER[k+1]].title)}</button>`:''}</div>`}
-
 /* ---------- 4. one task: key + whole group ---------- */
 function listenFor(id){const ch=id.split('-')[0];return /^\d+$/.test(ch)&&secOf[id]=='while'?ch:''}
 function tTask(id){const e=E[id];if(!e)return '<p>Task not found.</p>';const i=EXLIST.indexOf(e),pv=EXLIST[i-1],nx=EXLIST[i+1];
@@ -555,8 +545,7 @@ function tTask(id){const e=E[id];if(!e)return '<p>Task not found.</p>';const i=E
   <div class="tw"><table class="tt mx"><thead><tr><th>Student</th><th>Score</th>${fs.map(fl=>`<th class="nr" title="${q(fl.ans)}">${fl.i+1}${fs.filter(y=>y.i==fl.i).length>1?String.fromCharCode(97+fs.filter(y=>y.i==fl.i).indexOf(fl)):''}</th>`).join('')}</tr></thead><tbody>
   ${who.map(s=>{const r=s.rows[id],A=TVIEW=='first'?r.first_answers:r.answers,on=TVIEW=='first'?!!r.first_at:true;
    return `<tr><td><button class="link" data-go="t/s/${s.id}/${id}">${q(s.name)}</button>${r.shown?' <span class="muted small" title="Opened the correct answers">(saw key)</span>':''}</td><td class="nr">${TVIEW=='first'?(r.first_at?r.first_score+'/'+r.first_total:'<span class="muted">not checked</span>'):(r.done?r.score+'/'+r.total:'<span class="muted">not checked</span>')}</td>${fs.map(fl=>{const v=on&&A?A[fl.k]:null,ok=v!=null&&v!==''&&fl.ok(v);return `<td class="${v==null||v===''?'':ok?'ok':'no'}">${on&&A?shown(e,fl,v):''}</td>`}).join('')}</tr>`}).join('')}</tbody></table></div>`}
- return crumbs([['t/book','Answer keys'],['t/book/'+e.ch,f(chFull(e.ch))],['',`Task ${e.n}`]])+
- `<div class="kh"><h1 style="font-size:32px">${f(e.t)}</h1><div class="pn">${listenFor(id)?`<button class="btn sm" data-a="aplay" data-ch="${listenFor(id)}" data-l="Play Chapter ${listenFor(id)}">Play Chapter ${listenFor(id)}</button>`:''}${pv?`<button class="btn q sm" data-go="t/ex/${pv.id}" aria-label="Previous task">←</button>`:''}${nx?`<button class="btn q sm" data-go="t/ex/${nx.id}" aria-label="Next task">→</button>`:''}</div></div>
+ return `<p class="crumbs"><button class="link" data-go="l/${e.ch}/all">All tasks of the chapter</button></p><div class="kh"><h2 class="plain">${f(e.t)}</h2><div class="pn">${listenFor(id)?`<button class="btn sm" data-a="aplay" data-ch="${listenFor(id)}" data-l="Play Chapter ${listenFor(id)}">Play Chapter ${listenFor(id)}</button>`:''}${pv?`<button class="btn q sm" data-go="l/${pv.ch}/all/task/${pv.id}" aria-label="Previous task">←</button>`:''}${nx?`<button class="btn q sm" data-go="l/${nx.ch}/all/task/${nx.id}" aria-label="Next task">→</button>`:''}</div></div>
  <p class="muted" style="margin-top:2px">${exName(e)}, ${SECNAME[secOf[id]].toLowerCase()}</p>
  ${e.ty!='talk'?`<div class="kpis"><div><strong>${who.length}</strong><span>${who.length==1?'student has':'students have'} answered</span></div>${AUTO(e)?`<div><strong>${x&&x.p!=null?x.p+'%':'none'}</strong><span>right on the first try</span></div><div><strong>${x?x.peek:0}</strong><span>opened the key</span></div>`:''}</div>`:''}
  <h2>Key</h2>${keyBlock(e,false)}<h2>The group</h2>${body}`}
@@ -570,20 +559,8 @@ function tInvite(){const code=PROF.teacher_code||'',link=`${location.origin}/?co
  <h2>A message for students</h2><div class="wrt" lang="ru">${q(msg)}</div><p><button class="btn q" data-copy="${q(msg)}">Copy the message</button></p>
  <h2>How it works</h2><ul class="steps"><li>A student opens the link and creates an account. Your code is already filled in.</li><li>Students who use NOEON Words sign in with the same email and password, then add your code on the start page if they are not linked to you yet.</li><li>As soon as a student is linked, they appear in <button class="link" data-go="t">Students</button>. Open a book for them there: until then their page is empty.</li></ul>`}
 
-/* ---------- router for the teacher area ---------- */
-async function tRender(id){const p=id.split('/');let sec='t',html;
- if(!TD||!TD.at){if(!TD)tnav(id);if(!TD)app.innerHTML='<p class="muted">Loading your students…</p>';try{await tload()}catch(e){app.innerHTML=`<p class="err">${q(nice(e))}</p><p><button class="btn" data-a="trefresh">Try again</button></p>`;return}}
- if(decodeURIComponent(location.hash.slice(1))!==id)return;
- if(p[1]=='students'){sec='t/students';html=tStudents()}
- else if(p[1]=='s'){sec='t/students';html=tStudent(p[2],p[3])}
- else if(p[1]=='book'){sec='t/book';html=p[2]&&C[p[2]]?tChapter(p[2]):tBook()}
- else if(p[1]=='ex'){sec='t/book';html=tTask(p[2])}
- else if(p[1]=='access'){sec='t/access';html=await tAccess();if(decodeURIComponent(location.hash.slice(1))!==id)return}
- else if(p[1]=='text'){sec='t/text';if(p[2]&&/^\d+$/.test(p[2])&&C[p[2]]){tnav(sec);if(!TXT[p[2]])app.innerHTML='<p class="muted">Loading the chapter…</p>';html=await tText(p[2]);if(decodeURIComponent(location.hash.slice(1))!==id)return}else html=tTexts()}
- else html=tHome();
- tnav(sec);const y=scrollY;app.innerHTML=html;syncCards();if(p[1]=='s'&&p[3])scrollTo(0,y)}
 document.addEventListener('input',e=>{if(e.target.id=='tsearch'){TQ=e.target.value;document.getElementById('tres').innerHTML=searchRes();document.getElementById('tch').hidden=!!TQ.trim()}});
-document.addEventListener('change',e=>{if(e.target.name=='tview'){TVIEW=e.target.value;const y=scrollY;tRender(decodeURIComponent(location.hash.slice(1))).then(()=>scrollTo(0,y))}});
+document.addEventListener('change',e=>{if(e.target.name=='tview'){TVIEW=e.target.value;const y=scrollY;lRender(decodeURIComponent(location.hash.slice(1))).then(()=>scrollTo(0,y))}});
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-copy]');if(!b)return;const t=b.dataset.copy,old=b.textContent;
  const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent=old,1500)};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{prompt_(t)});else prompt_(t)});
@@ -593,24 +570,18 @@ const TXT={};let TVON=true,TVSEL=null;
 async function getText(n){if(TXT[n])return TXT[n];
  const {data,error}=await sb.from('reader_texts').select('ch,data').eq('book',BOOK).eq('ch',+n).maybeSingle();
  if(error)throw error;if(!data)throw new Error('notext');return TXT[n]=data.data}
-function tTexts(){const ids=ORDER.filter(x=>/^\d+$/.test(x));
- return `<h1>Chapter texts</h1><p class="lead" style="font-size:19px">The full text of every chapter, with the topic vocabulary marked. Words and phrases used in the tasks are highlighted, and each one links to the tasks where it appears. Students see a text only when you open it for them.</p>
- <div class="tw"><table class="tt"><thead><tr><th>Chapter</th><th class="nr">Topic phrases</th><th class="nr">Key words</th><th></th></tr></thead><tbody>${ids.map(id=>{const c=C[id],kw=c.secs.filter(s=>s.k=='before').flatMap(s=>s.ex).filter(e=>e.ty=='match').reduce((a,e)=>a+e.items.length,0);
-  return `<tr class="click" data-go="t/text/${id}"><td><span class="num">${id}</span>${f(c.title)}</td><td class="nr">${(c.words||[]).length}</td><td class="nr">${kw}</td><td class="nr"><span class="pn" style="justify-content:flex-end"><button class="btn q sm" data-a="aplay" data-ch="${id}" data-l="Listen" aria-label="Listen to Chapter ${id}">Listen</button><button class="btn q sm" data-go="t/text/${id}">Read</button></span></td></tr>`}).join('')}</tbody></table></div>`}
 function segHTML(s,T){return s.map(g=>typeof g=='string'?q(g):`<mark class="tv${T[g[1]].k=='k'?' kw':''}" data-tv="${g[1]}" tabindex="0" role="button" aria-label="${q(g[0])}: ${q(T[g[1]].m)}">${q(g[0])}</mark>`).join('')}
 function exLabel(id){const e=E[id];if(!e)return id;const ch=id.split('-')[0];return (/^\d/.test(ch)?'Ch '+ch:C[ch]?{R1:'Review 1',R2:'Review 2',R3:'Review 3',FT:'Final test'}[ch]:ch)+', task '+e.n}
 function termHTML(x,i){return `<li id="tv${i}" class="${x.k=='k'?'kw':''}"><button class="tvh" data-tvgo="${i}" aria-label="Show ${q(x.t)} in the text">${q(x.t)}<span class="muted">${x.c?(x.c>1?' ×'+x.c:''):' · not in the text'}</span></button>
  <span class="tvm">${q(x.m)}</span>${x.ru?`<span class="tvr" lang="ru">${q(x.ru)}</span>`:''}${x.x.length?`<span class="tvx">${x.x.map(id=>`<button class="link" data-go="t/ex/${id}">${exLabel(id)}</button>`).join(', ')}</span>`:'<span class="tvx muted">Word list only</span>'}</li>`}
-async function tText(n){const c=C[n],k=ORDER.filter(x=>/^\d+$/.test(x)),i=k.indexOf(n);let d;
- try{d=await getText(n)}catch(e){return crumbs([['t/text','Chapter texts'],['',f(c.title)]])+`<p class="err">${e.message=='notext'?'This text is not available. Your account needs teacher access.':q(nice(e))}</p><p><button class="btn" data-a="trefresh">Try again</button></p>`}
+async function tText(n,all){let d;
+ try{d=await getText(n)}catch(e){return `<p class="err">${e.message=='notext'?'This text is not available. Your account needs teacher access.':q(nice(e))}</p><p><button class="btn" data-a="trefresh">Try again</button></p>`}
  const T=d.terms,ph=T.map((x,j)=>[x,j]).filter(([x])=>x.k=='p'),kw=T.map((x,j)=>[x,j]).filter(([x])=>x.k=='k');
- return crumbs([['t/text','Chapter texts'],['',`Chapter ${n}`]])+`<div class="kh"><h1><span class="num">${n}</span>${f(d.title)}</h1><div class="pn"><button class="btn" data-a="aplay" data-ch="${n}">Listen to Chapter ${n}</button><button class="btn q" data-go="t/book/${n}">Answer key</button><button class="btn q" data-a="print">Print</button></div></div>
- <div class="tvbar"><label class="sw"><input type="checkbox" id="tvon" ${TVON?'checked':''}> Highlight topic vocabulary</label><span class="muted"><mark class="tv demo">phrase from the word list</mark> <mark class="tv kw demo">key word</mark> · ${d.words.toLocaleString('en')} words · Click a highlight to see its meaning and tasks.</span></div>${textAccess(n)}
+ return `<div class="tvbar"><label class="sw"><input type="checkbox" id="tvon" ${TVON?'checked':''}> Highlight topic vocabulary</label><span class="muted"><mark class="tv demo">phrase from the word list</mark> <mark class="tv kw demo">key word</mark> · ${d.words.toLocaleString('en')} words · Click a highlight to see its meaning and tasks.</span></div>${all?textAccess(n):''}
  <div class="rd ${TVON?'':'off'}"><article class="txt" lang="en">${d.p.map(p=>p=='♦'?'<p class="orn" aria-hidden="true">♦</p>':`<p>${segHTML(p,T)}</p>`).join('')}
  ${d.notes&&d.notes.length?`<aside class="fn">${d.notes.map(x=>`<p>${q(x)}</p>`).join('')}</aside>`:''}</article>
  <aside class="tvp" aria-label="Topic vocabulary"><h2>Topic vocabulary</h2><ul class="tvl">${ph.map(([x,j])=>termHTML(x,j)).join('')}</ul>${kw.length?`<h3>Key words</h3><ul class="tvl">${kw.map(([x,j])=>termHTML(x,j)).join('')}</ul>`:''}</aside></div>
- <div id="tvpop" class="tvpop" hidden role="dialog" aria-label="Phrase"></div>
- <div class="nav">${i>0?`<button class="btn q" data-go="t/text/${k[i-1]}">Previous: ${f(C[k[i-1]].title)}</button>`:'<span></span>'}${i<k.length-1?`<button class="btn" data-go="t/text/${k[i+1]}">Next: ${f(C[k[i+1]].title)}</button>`:''}</div>`}
+ <div id="tvpop" class="tvpop" hidden role="dialog" aria-label="Phrase"></div>`}
 const TVPOS={};
 function tvSelect(i,from){let ms=[...document.querySelectorAll(`.txt mark[data-tv="${i}"]`)];
  if(!ms.length){const h=document.querySelector(`#tv${i} .tvh`),w=h?h.firstChild.textContent.toLowerCase().replace(/^(to|a|an|the) /,'').split(' ')[0].slice(0,5):'';if(w)ms=[...document.querySelectorAll('.txt mark.tv')].filter(m=>m.textContent.toLowerCase().includes(w))}document.querySelectorAll('.tv.on,.tvl li.on').forEach(x=>x.classList.remove('on'));
@@ -737,34 +708,133 @@ function catalog(){let last=null;try{last=JSON.parse(localStorage.getItem(lastKe
 /* ---------- teacher: students, library, invite ---------- */
 async function loadLinks(force){if(LINKS&&!force&&Date.now()-LINKS.at<60000)return LINKS;
  const ids=(await pages(()=>sb.from('links').select('student_id').eq('teacher_id',ME.id).order('student_id'))).map(x=>x.student_id);let ps=[],last={};
- for(let i=0;i<ids.length;i+=150){const part=ids.slice(i,i+150),[p,r]=await Promise.all([pages(()=>sb.from('profiles').select('id,display_name').in('id',part).order('id')),pages(()=>sb.from('reader_progress').select('user_id,book,updated_at').in('user_id',part).order('user_id').order('book').order('ex_id'))]);
+ for(let i=0;i<ids.length;i+=150){const part=ids.slice(i,i+150),[p,r]=await Promise.all([pages(()=>sb.from('profiles').select('id,display_name').in('id',part).order('id')),pages(()=>sb.from('reader_progress').select('user_id,book,ex_id,updated_at').in('user_id',part).order('user_id').order('book').order('ex_id'))]);
   ps=ps.concat(p);r.forEach(x=>{if(!last[x.user_id]||x.updated_at>last[x.user_id].updated_at)last[x.user_id]=x})}
  await loadAcc();
  return LINKS={at:Date.now(),list:ps.map(p=>({id:p.id,name:p.display_name||'(no name)',last:last[p.id]})).sort((a,b)=>a.name.localeCompare(b.name,'ru'))}}
-function rnav(cur){document.body.classList.add('wide','tbar','root');const it=[['t','Students','t/students'],['t/lib','Library','t/text'],['t/invite','Invite','t/invite']];
- document.getElementById('top').innerHTML=`<nav class="top tnav" aria-label="Teacher"><div><span class="tbrand on">Books</span><span class="sp"></span>${it.map(([g,l])=>`<button class="ti" data-go="${g}" ${cur==g?'aria-current="page"':''}>${l}</button>`).join('')}<button data-go="shelf">Student view</button><button data-a="out">Sign out</button></div></nav>
- <nav class="tabbar" aria-label="Teacher sections">${it.map(([g,l,i])=>`<button data-go="${g}" ${cur==g?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${TICON[i]}</svg><span>${l}</span></button>`).join('')}</nav>`}
 const btitle=s=>(SHELF.find(b=>b.slug==s)||{title:s}).title;
-function rStudents(){const L=LINKS.list;return `<h1>Students</h1>${installHint()}<p class="ins">Choose a student to open books and chapter texts.</p>${L.length?`<div class="tw"><table class="tt"><thead><tr><th>Student</th><th>Open books</th><th>Last active</th></tr></thead><tbody>${L.map(s=>{const o=SHELF.filter(b=>accOf(s.id,b.slug)&&accOf(s.id,b.slug).open);
-  return `<tr class="click" data-go="t/s/${s.id}" tabindex="0"><td class="nm">${q(s.name)}</td><td>${o.map(b=>f(b.title)+(isOpen(accOf(s.id,b.slug))?'':` <span class="muted">(${accText(accOf(s.id,b.slug)).replace('Opens','opens')})</span>`)).join(', ')||'<span class="muted">none</span>'}</td><td class="nr">${s.last?when(s.last.updated_at)+`<br><span class="muted">${f(btitle(s.last.book))}</span>`:'<span class="muted">never</span>'}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="note">No students are linked to you yet. Open Invite to send them your link.</div>'}`}
-function rStudent(u,slug){const s=LINKS.list.find(x=>x.id==u);if(!s)return crumbs([['t','Students'],['','Not found']])+'<p>This student is not linked to you.</p>';
- const b=SHELF.find(x=>x.slug==slug)||SHELF.find(x=>accOf(u,x.slug)&&accOf(u,x.slug).open)||SHELF[0];
- return crumbs([['t','Students'],['',q(s.name)]])+`<h1>${q(s.name)}</h1><div class="cols"><section><h2>Books</h2><ul class="acl">${SHELF.map(x=>accRow(u,x.slug,`<button class="link" data-go="t/s/${u}/${x.slug}">${f(x.title)}</button>`,`Open ${x.title} for ${s.name}`)).join('')}</ul>
- ${b?`<p><a class="link" href="/${b.slug}#t/s/${u}">Answers and results in ${f(b.title)}</a></p>`:''}</section><section>${b?`<h2>${f(b.title)}: chapter texts</h2>${textRows(u,b)}`:''}</section></div>`}
-function textRows(u,b){const a=accOf(u,b.slug),t=a?a.texts:[];return `<p class="ins">The audio of every chapter is always open. The student sees a text only after you open it.${isOpen(a)?'':' The book itself is not open yet.'}</p><ul class="acl">${b.chapters.filter(c=>isNum(c.id)).map(c=>`<li data-u="${u}" data-b="${b.slug}"><span class="an"><span><span class="num">${c.id}</span>${f(c.title)}</span></span><span class="muted as">${t.includes(+c.id)?'Text open':'Text closed'}</span>${tg(t.includes(+c.id),'Text of chapter '+c.id,`data-txt="${c.id}"`)}</li>`).join('')}</ul>`}
-function rLib(){return `<h1>Library</h1><p class="ins">Choose a book to see its answer keys, chapter texts and results.</p><div class="shelf">${SHELF.map(b=>card(b,plural(LINKS.list.filter(s=>accOf(s.id,b.slug)&&accOf(s.id,b.slug).open).length,'student'),'/'+b.slug+'#t')).join('')}</div>`}
-async function rRender(id){const p=id.split('/');rnav('t');if(!LINKS)app.innerHTML='<p class="muted">Loading your students…</p>';
- try{await loadLinks()}catch(e){app.innerHTML=`<p class="err">${q(nice(e))}</p><p><button class="btn" data-a="trefresh">Try again</button></p>`;return}
- if(decodeURIComponent(location.hash.slice(1)||'t')!==id)return;let sec='t',h;
- if(p[1]=='lib'){sec='t/lib';h=rLib()}else if(p[1]=='invite'){sec='t/invite';h=tInvite()}else if(p[1]=='s')h=rStudent(p[2],p[3]);else h=rStudents();
- rnav(sec);app.innerHTML=h}
+function rLib(){return `<h1>Library</h1><p class="ins">Choose a book to see its keys, texts and results without a student.</p><div class="shelf">${SHELF.map(b=>card(b,plural(LINKS.list.filter(s=>accOf(s.id,b.slug)&&accOf(s.id,b.slug).open).length,'student'),'/'+b.slug+'#l/o/all')).join('')}</div>`}
+async function rRender(id){const p=id.split('/');gnav('t');if(!LINKS)app.innerHTML='<p class="muted">Loading your students…</p>';let sec='t',h;
+ try{await loadLinks();if(decodeURIComponent(location.hash.slice(1)||'t')!==id)return;
+  if(p[1]=='lib'){sec='t/lib';h=rLib()}else if(p[1]=='invite'){sec='t/invite';h=tInvite()}else h=await rStudentsPage(p[1]=='s'?p[2]:'',p[3])}
+ catch(e){app.innerHTML=`<p class="err">${q(nice(e))}</p><p><button class="btn" data-a="trefresh">Try again</button></p>`;return}
+ if(decodeURIComponent(location.hash.slice(1)||'t')!==id)return;gnav(sec);const y=(document.querySelector('.stl .sl')||{}).scrollTop||0;app.innerHTML=h;filterSt();const l=document.querySelector('.stl .sl');if(l)l.scrollTop=y}
 
-/* ---------- inside a book: who has it ---------- */
-async function tAccess(){await loadLinks();const b=SHELF_B();return `<h1>Access</h1><p class="ins">Who can open ${f(B.title)}. To open chapter texts, choose a student or go to a chapter in Chapter texts.</p><ul class="acl wideacl">${LINKS.list.map(s=>{const a=accOf(s.id,BOOK),n=a?a.texts.length:0;return accRow(s.id,BOOK,`<a class="link" href="/#t/s/${s.id}/${BOOK}">${q(s.name)}</a>`,`Open ${B.title} for ${s.name}`,n?`, ${plural(n,'text')} open`:'')}).join('')}</ul>${LINKS.list.length?'':'<p class="muted">No students are linked to you yet.</p>'}`}
-const SHELF_B=()=>B;
+/* ---------- inside a book: who can read a text ---------- */
 let WHO=false;document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.who'))WHO=e.target.open},true);
 function textAccess(n){const L=(LINKS?LINKS.list:[]).filter(s=>accOf(s.id,BOOK)&&accOf(s.id,BOOK).open);
- return `<details class="who" ${WHO?'open':''}><summary>Who can read this text</summary>${L.length?`<ul class="acl">${L.map(s=>{const on=accOf(s.id,BOOK).texts.includes(+n);return `<li data-u="${s.id}" data-b="${BOOK}"><span class="an">${q(s.name)}</span><span class="muted as">${on?'Text open':'Text closed'}</span>${tg(on,`Text of chapter ${n} for ${s.name}`,`data-txt="${n}"`)}</li>`}).join('')}</ul>`:'<p class="muted">Nobody has this book yet. Open it for a student in Access.</p>'}</details>`}
+ return `<details class="who" ${WHO?'open':''}><summary>Who can read this text</summary>${L.length?`<ul class="acl">${L.map(s=>{const on=accOf(s.id,BOOK).texts.includes(+n);return `<li data-u="${s.id}" data-b="${BOOK}"><span class="an">${q(s.name)}</span><span class="muted as">${on?'Text open':'Text closed'}</span>${tg(on,`Text of chapter ${n} for ${s.name}`,`data-txt="${n}"`)}</li>`}).join('')}</ul>`:'<p class="muted">Nobody has this book yet. Open it for a student in Overview.</p>'}</details>`}
+/* ---------- one teacher area for all books: students -> a student's chapters -> the lesson page ---------- */
+let WHOSEL='',RST={},SQ='';
+const whoKey=()=>'books-who:'+ME.id;
+const setWho=u=>{WHOSEL=u;try{localStorage.setItem(whoKey(),u)}catch(e){}};
+const getWho=()=>{if(!WHOSEL)try{WHOSEL=localStorage.getItem(whoKey())||''}catch(e){}return WHOSEL};
+const link_=u=>(LINKS?LINKS.list:[]).find(s=>s.id==u);
+const hasBook=(u,b)=>{const a=accOf(u,b);return !!(a&&a.open)};
+
+/* the same bar on every teacher page */
+function gnav(cur,right){document.body.classList.add('wide','tbar','root');
+ const it=[['t','Students','t/students'],['t/lib','Library','t/text'],['t/invite','Invite','t/invite']],el=(g,c,h)=>BOOK?`<a class="${c}" href="/#${g}" ${cur==g?'aria-current="page"':''}>${h}</a>`:`<button class="${c}" data-go="${g}" ${cur==g?'aria-current="page"':''}>${h}</button>`;
+ document.getElementById('top').innerHTML=`<nav class="top tnav" aria-label="Teacher"><div><span class="tbrand on">Books</span>${it.map(([g,l])=>el(g,'ti',l)).join('')}<span class="sp"></span>${right||''}<button data-go="${BOOK?'':'shelf'}">Student view</button><button data-a="out">Sign out</button></div></nav>
+ <nav class="tabbar" aria-label="Teacher sections">${it.map(([g,l,i])=>el(g,'',`<svg viewBox="0 0 24 24" aria-hidden="true">${TICON[i]}</svg><span>${l}</span>`)).join('')}</nav>`}
+
+/* ---------- students: list on the left, one student on the right ---------- */
+async function loadRows(u){if(RST[u]&&Date.now()-RST[u].at<60000)return RST[u].rows;
+ const rows=await pages(()=>sb.from('reader_progress').select('book,ex_id,done,score,first_score,first_total,first_at,updated_at').eq('user_id',u).order('book').order('ex_id'));RST[u]={at:Date.now(),rows};return rows}
+/* results per chapter, counted from the catalog entry of the book (star tasks left out) */
+function chStat(b,rows){const o={};b.chapters.forEach(c=>o[c.id]={d:0,a:0,b:0,t:'',s:0});rows.forEach(r=>{if(r.book!=b.slug)return;const [,c,k]=r.ex_id.match(/^(.*)-(\d+)$/)||[],m=b.chapters.find(x=>x.id==c);if(!m)return;const x=o[c];if(r.updated_at>x.t)x.t=r.updated_at;if(m.last&&+k>m.last)return;if(r.done){x.d++;x.s+=r.score||0}if(r.first_at&&r.first_total){x.a+=r.first_score;x.b+=r.first_total}});return o}
+const chShort=c=>isNum(c.id)?'Chapter '+c.id:f(c.title);
+function lastPlace(s){if(!s.last)return SHELF.some(b=>hasBook(s.id,b.slug))?'Not started':'No books yet';const b=SHELF.find(x=>x.slug==s.last.book),c=b&&b.chapters.find(x=>s.last.ex_id&&s.last.ex_id.replace(/-\d+$/,'')==x.id);return f(btitle(s.last.book))+(c?', '+chShort(c):'')}
+const byActive=L=>[...L].sort((a,b)=>((b.last||{}).updated_at||'').localeCompare((a.last||{}).updated_at||'')||a.name.localeCompare(b.name,'ru'));
+function rList(u){const L=byActive(LINKS.list);return `<aside class="side stl" aria-label="Students"><h1 class="sth">Students</h1>${L.length>7?`<label><span class="sr">Find a student</span><input id="ssearch" type="search" placeholder="Find a student" value="${q(SQ)}" autocomplete="off"></label>`:''}<div class="sl">${L.map(s=>`<button data-go="t/s/${s.id}" data-n="${q(s.name.toLowerCase())}" ${s.id==u?'aria-current="page"':''}><b>${q(s.name)}</b><span>${lastPlace(s)}</span></button>`).join('')}</div></aside>`}
+async function rPane(u,slug){const s=link_(u);if(!s)return '<p>This student is not linked to you.</p>';const rows=await loadRows(u);
+ const b=SHELF.find(x=>x.slug==slug)||(s.last&&SHELF.find(x=>x.slug==s.last.book&&hasBook(u,x.slug)))||SHELF.find(x=>hasBook(u,x.slug))||SHELF[0];if(!b)return `<h1>${q(s.name)}</h1><p>There are no books in the library yet.</p>`;
+ const a=accOf(u,b.slug),on=hasBook(u,b.slug),X=chStat(b,rows),tx=a?a.texts:[],mine=rows.some(r=>r.book==b.slug);let d=0,t=0,fa=0,fb=0,lc=null;
+ b.chapters.forEach(c=>{const x=X[c.id];d+=x.d;t+=c.auto;fa+=x.a;fb+=x.b;if(x.t&&(!lc||x.t>X[lc.id].t))lc=c});
+ const ft=b.chapters.find(c=>c.id=='FT'),fd=ft&&X.FT.d>=ft.auto;
+ return `<h1>${q(s.name)}</h1><nav class="ctabs" aria-label="Books">${SHELF.map(x=>`<button data-go="t/s/${u}/${x.slug}" ${x==b?'aria-current="page"':''}>${f(x.title)}${hasBook(u,x.slug)?'':' <span class="muted">(closed)</span>'}</button>`).join('')}</nav>
+ <ul class="acl one">${accRow(u,b.slug,accHead(b.title,s,a),`Open ${b.title} for ${s.name}`)}</ul>
+ ${on||mine?`<div class="stline"><span>${mine?`<b>${d} of ${t}</b> tasks checked${fb?`, <b>${pct(fa,fb)}%</b> right on the first try`:''}${fd?`, final test: <b>${X.FT.s}</b> points`:''}. Last active ${when(s.last&&s.last.updated_at)}.`:'Not started yet.'}</span><a class="btn" href="/${b.slug}#l/${lc?lc.id:b.chapters[0].id}/${u}">${lc?`Continue: ${chShort(lc)}`:'Start with Chapter 1'}</a></div>
+ <div class="chl" role="table" aria-label="Chapters"><div class="chh" role="row"><span role="columnheader">Chapter</span><span role="columnheader">Checked</span><span role="columnheader">First try</span><span role="columnheader">Text for the student</span></div>${b.chapters.map(c=>{const x=X[c.id],o=tx.includes(+c.id);
+  return `<div class="chr" role="row" data-u="${u}" data-b="${b.slug}"><span role="cell" class="cn"><a href="/${b.slug}#l/${c.id}/${u}"><span class="num">${isNum(c.id)?c.id:''}</span>${f(c.title)}</a></span><span role="cell" class="cd">${x.d?`${x.d} of ${c.auto}`:'<span class="muted">–</span>'}</span><span role="cell" class="cf">${x.b?pct(x.a,x.b)+'%':'<span class="muted">–</span>'}</span><span role="cell" class="ct">${isNum(c.id)?`${tg(o,`Text of chapter ${c.id} for ${s.name}`,`data-txt="${c.id}"`)}<span class="muted">${o?'Open':'Closed'}</span>`:''}</span></div>`}).join('')}</div>
+ <p class="small">The audio of every chapter is always open. The student sees a chapter text only after you open it.</p>`:`<p class="ins">Open the book, and ${q(s.name)} will see it in the catalog.</p>`}`}
+const accHead=(t,s,a)=>`<b>${f(t)} ${isOpen(a)?'is open':a&&a.open?'opens on '+dstr(a.opens_at):'is closed'} for ${q(s.name)}</b>`;
+async function rStudentsPage(u,slug){const L=LINKS.list;if(!L.length)return '<h1>Students</h1>'+installHint()+'<div class="note">No students are linked to you yet. Open Invite to send them your link.</div>';
+ const pick=u||(link_(getWho())?getWho():byActive(L)[0].id);if(u&&link_(u))setWho(u);
+ return `${installHint()}<div class="desk ${u?'has':'nosel'}">${rList(pick)}<section class="pane">${u?'<button class="link back" data-go="t">All students</button>':''}${await rPane(pick,slug)}</section></div>`}
+document.addEventListener('input',e=>{if(e.target.id!='ssearch')return;SQ=e.target.value;filterSt()});
+function filterSt(){const w=SQ.trim().toLowerCase();document.querySelectorAll('.sl [data-n]').forEach(b=>b.hidden=!!w&&!b.dataset.n.includes(w))}
+
+/* ---------- the lesson page: a chapter, with one student or with everybody ---------- */
+/* old addresses (#t/...) still work */
+function route(id){if(!BOOK||!(id=='t'||id.startsWith('t/')))return id;const p=id.split('/'),w=p[1]=='text'||p[1]=='book'||p[1]=='ex'?curWho():'all';
+ if(p[1]=='s')return p[3]&&E[p[3]]?`l/${E[p[3]].ch}/${p[2]}/tasks/${p[3]}`:`l/o/${p[2]}`;
+ if(p[1]=='ex'&&E[p[2]])return w=='all'?`l/${E[p[2]].ch}/all/task/${p[2]}`:`l/${E[p[2]].ch}/${w}/tasks/${p[2]}`;
+ if(p[1]=='book'&&C[p[2]])return `l/${p[2]}/${w}`;if(p[1]=='text')return `l/${C[p[2]]?p[2]:NUMS[0]}/${w}/text`;return 'l/o/all'}
+const curWho=()=>{const p=decodeURIComponent(location.hash.slice(1)).split('/');return p[0]=='l'&&p[2]?p[2]:'all'};
+function stu(u){let s=TD.students.find(x=>x.id==u);if(!s){const l=link_(u);if(!l)return null;s={id:u,name:l.name,rows:{}};sumUp(s)}return s}
+function whoSel(who){const L=LINKS.list,o=s=>`<option value="${s.id}" ${s.id==who?'selected':''}>${q(s.name)}</option>`,h=L.filter(s=>hasBook(s.id,BOOK)),r=L.filter(s=>!hasBook(s.id,BOOK));
+ return `<label class="whos"><span>Lesson with</span><select data-who><option value="all" ${who=='all'?'selected':''}>All students</option>${h.length?`<optgroup label="Have this book">${h.map(o).join('')}</optgroup>`:''}${r.length?`<optgroup label="The book is closed">${r.map(o).join('')}</optgroup>`:''}</select></label>`}
+const autoOf=id=>C[id].secs.flatMap(s=>s.ex).filter(e=>AUTO(e)&&!STAR(e));
+const donePct=(s,id)=>{const a=autoOf(id);return pct(a.filter(e=>s.rows[e.id]&&s.rows[e.id].done).length,a.length)};
+function lSide(ch,who,s){const over=s?'Results':'Overview';
+ return `<aside class="side" aria-label="Chapters"><p class="bk">${f(B.title)}</p>${s?`<a class="link sback" href="/#t/s/${s.id}/${BOOK}">${q(s.name)}: books and texts</a>`:''}
+ <div class="sl"><button data-go="l/o/${who}" ${ch=='o'?'aria-current="page"':''}><span class="cn">${over}</span></button>${ORDER.map(id=>{const p=s?donePct(s,id):0;return `<button data-go="l/${id}/${who}" ${ch==id?'aria-current="page"':''}><span class="n">${isNum(id)?id:''}</span><span class="cn">${f(C[id].title)}</span>${p?`<span class="p">${p}%</span>`:''}</button>`}).join('')}</div>
+ <div class="mob">${whoSel(who)}<label class="whos"><span>Chapter</span><select data-ch><option value="o" ${ch=='o'?'selected':''}>${over}</option>${ORDER.map(id=>`<option value="${id}" ${ch==id?'selected':''}>${f(chFull(id))}</option>`).join('')}</select></label></div></aside>`}
+const chipsOf=c=>c.secs.filter(s=>s.ex.length&&s.title).length>1?`<nav class="chips stick" aria-label="Sections">${c.secs.filter(s=>s.ex.length).map(s=>`<button data-j="${s.k}">${SECNAME[s.k]}</button>`).join('')}</nav>`:'';
+function lTasks(id,s){const c=C[id];return chipsOf(c)+c.secs.map(x=>`${x.title?`<h2 id="s-${x.k}">${SECNAME[x.k]}${x.k=='grammar'?': '+f(c.grammar[0].toLowerCase()+c.grammar.slice(1)):''}${x.k=='star'?STARH:''}</h2>`:''}${x.box?`<details class="gb"><summary>${f(x.box.t)}</summary><ul>${x.box.i.map(y=>`<li>${f(y)}</li>`).join('')}</ul></details>`:''}${x.ex.map(e=>s?sTask(s,e):keyBlock(e,true)).join('')}`).join('')}
+/* a task with the key and one student's answers side by side */
+function sTask(s,e){const r=s.rows[e.id],head=(st,x)=>`<section class="kx" id="k${e.id}"><div class="kh"><h3><span>${e.n}</span>${f(e.t)}${STAR(e)?STARH:''}</h3>${st?`<span class="res ${x||''}">${st}</span>`:''}</div><p class="ins">${f(e.ins)}</p>`;
+ if(e.ty=='talk')return head()+keyItems(e)+'</section>';
+ if(e.ty=='open'){const w=i=>r&&(r.answers||{})[i]&&String(r.answers[i]).trim();return head(e.items.some((_,i)=>w(i))?'Written answer':'')+'<ol>'+e.items.map((it,i)=>`<li>${f(it.q)}${w(i)?`<div class="wrt">${q(r.answers[i])}</div>`:''}${it.x?`<details><summary>Sample answer</summary>${f(it.x)}</details>`:''}</li>`).join('')+'</ol></section>'}
+ if(!r||!r.first_at)return head(r?'Started, not checked':'Not started','muted')+bankLine(e)+keyItems(e)+'</section>';
+ const fs=fields(e),A=r.first_answers||{},Z=r.answers||{},again=r.attempts>1||fs.some(x=>String(A[x.k]??'')!==String(Z[x.k]??'')),good=(x,v)=>v!=null&&v!==''&&x.ok(v),p=pct(r.first_score,r.first_total);
+ return head(`${r.first_score} of ${r.first_total} on the first try`,p>=80?'ok':p<50?'no':'')+`<div class="tw"><table class="tt ans"><thead><tr><th>#</th><th>Item</th><th>Key</th><th>First try</th>${again?'<th>Now</th>':''}</tr></thead><tbody>${fs.map(x=>`<tr><td class="nr">${x.i+1}</td><td class="it">${prompt(e,x)||''}</td><td><b class="ka">${f(x.ans)}</b></td><td class="${good(x,A[x.k])?'ok':'no'}">${good(x,A[x.k])?'✓ ':'✗ '}${shown(e,x,A[x.k])}</td>${again?`<td class="${good(x,Z[x.k])?'ok':'no'}">${shown(e,x,Z[x.k])}</td>`:''}</tr>`).join('')}</tbody></table></div>${r.shown?'<p class="small">The student has opened the correct answers.</p>':''}<details><summary>The whole task with explanations</summary>${bankLine(e)}${keyItems(e)}</details></section>`}
+function lWords(id){const w=chWords(id);return w.length?`<div class="tw"><table class="tt wl"><thead><tr><th>Word or phrase</th><th>Meaning</th><th>Russian</th></tr></thead><tbody>${w.map(([a,b,r])=>`<tr><td><b>${f(a)}</b></td><td>${f(b)}</td><td lang="ru">${f(r)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">There is no word list here.</p>'}
+function lStudent(s){const sk=['Listening','Understanding','Vocabulary','Grammar','Reviews','Final test'].filter(k=>s.skills[k]);
+ return `<h1>${q(s.name)}</h1><div class="kpis"><div><strong>${s.done}</strong><span>of ${AUTOS.length} tasks checked</span></div><div><strong>${s.acc==null?'none':s.acc+'%'}</strong><span>right on the first try</span></div><div><strong>${s.written}</strong><span>written answers</span></div><div><strong>${s.test==null?'none':s.test+' / '+FTN()}</strong><span>final test${s.testFirst!=null&&s.testFirst!==s.test?` (first try: ${s.testFirst})`:''}</span></div><div><strong style="font-size:24px">${s.last?when(s.last):'never'}</strong><span>last active</span></div></div>
+ ${sk.length?`<div class="tw"><table class="tt"><tbody>${sk.map(k=>`<tr><td>${k}</td><td class="nr">${pctTxt(pct(...s.skills[k]))}</td></tr>`).join('')}</tbody></table></div>`:''}
+ <h2>Tasks</h2><p class="small" style="margin-top:-8px">Choose a task to see the answers next to the key.</p>${LEGEND}
+ <div class="tw"><table class="tt grid"><tbody>${ORDER.map(id=>`<tr><td style="width:12em"><button class="link" data-go="l/${id}/${s.id}">${f(chFull(id))}</button></td><td><div class="cells">${C[id].secs.flatMap(x=>x.ex).filter(e=>e.ty!='talk').map(e=>{const r=s.rows[e.id],op=e.ty=='open',has=op&&r&&Object.values(r.answers||{}).some(v=>String(v).trim()),lab=op?(has?'written answer':'no written answer'):r&&r.first_at?`first try ${r.first_score} of ${r.first_total}`:'not checked';
+  return `<button class="cell ${op?'op'+(has?' has':''):cls(r)}${STAR(e)?' sx':''}" data-go="l/${id}/${s.id}/tasks/${e.id}" title="${q(e.t)}: ${lab}" aria-label="Task ${e.n}, ${q(e.t)}: ${lab}">${e.n}</button>`}).join('')}</div></td></tr>`).join('')}</tbody></table></div>`}
+function lAll(){return `<label class="search"><span class="sr">Search all tasks</span><input id="tsearch" type="search" placeholder="Search all tasks: a word, a phrase, a task name" value="${q(TQ)}" autocomplete="off"></label><div id="tres">${searchRes()}</div>
+ <div id="tch" ${TQ.trim()?'hidden':''}>${tHome()}${tStudents()}<details class="who" ${WHO?'open':''}><summary>Who has this book</summary><ul class="acl">${LINKS.list.map(s=>{const a=accOf(s.id,BOOK),n=a?a.texts.length:0;return accRow(s.id,BOOK,`<button class="link" data-go="l/o/${s.id}">${q(s.name)}</button>`,`Open ${B.title} for ${s.name}`,n?`, ${plural(n,'text')} open`:'')}).join('')}</ul></details></div>`}
+async function lRender(id){const p=id.split('/'),ch=C[p[1]]?p[1]:'o';let who=p[2]||'all',tab=p[3]||'tasks';
+ if(!TD||!TD.at){if(!TD){gnav('');app.innerHTML='<p class="muted">Loading your students…</p>'}try{await tload()}catch(e){app.innerHTML=`<p class="err">${q(nice(e))}</p><p><button class="btn" data-a="trefresh">Try again</button></p>`;return}}
+ if(decodeURIComponent(location.hash.slice(1))!==id)return;
+ const s=who=='all'?null:stu(who);if(!s)who='all';else setWho(who);
+ const c=C[ch],num=isNum(ch),k=ORDER.indexOf(ch);let body='',head='';
+ if(ch=='o')body=s?lStudent(s):lAll();
+ else{if(tab=='text'&&!num)tab='tasks';if(tab=='notes'&&!c.notes.length)tab='tasks';
+  const a=s&&accOf(s.id,BOOK),o=!!(a&&a.texts.includes(+ch)),T=[['tasks',s?'Tasks and answers':'Tasks and keys'],num&&['text','Text'],chWords(ch).length&&['words','Words'],c.notes.length&&['notes','Teaching notes']].filter(Boolean);
+  head=`<h1>${num?`<span class="num">${ch}</span>`:''}${f(c.title)}</h1><div class="lact">${num?`<button class="btn" data-a="aplay" data-ch="${ch}">Listen to Chapter ${ch}</button>`:''}${s&&num&&hasBook(s.id,BOOK)?`<span class="tsw" data-u="${s.id}" data-b="${BOOK}">${tg(o,`Text of chapter ${ch} for ${s.name}`,`data-txt="${ch}"`)}<span>Text is ${o?'open':'closed'} for ${q(s.name)}</span></span>`:''}<button class="btn q" data-a="print">Print</button></div>
+  ${s&&!hasBook(s.id,BOOK)?`<ul class="acl one">${accRow(s.id,BOOK,accHead(B.title,s,a),`Open ${B.title} for ${s.name}`)}</ul>`:''}
+  <nav class="ctabs" aria-label="Chapter">${T.map(([t,l])=>`<button data-go="l/${ch}/${who}/${t}" ${t==tab||(t=='tasks'&&tab=='task')?'aria-current="page"':''}>${l}</button>`).join('')}</nav>`;
+  if(tab=='text'){if(!TXT[ch]){gnav('',whoSel(who));app.innerHTML=`<div class="desk les">${lSide(ch,who,s)}<section class="pane">${head}<p class="muted">Loading the chapter…</p></section></div>`}body=await tText(ch,!s);if(decodeURIComponent(location.hash.slice(1))!==id)return}
+  else if(tab=='words')body=lWords(ch);else if(tab=='notes')body=`<ul class="tn">${c.notes.map(n=>`<li>${f(n)}</li>`).join('')}</ul>`;
+  else if(tab=='task'&&E[p[4]])body=tTask(p[4]);else body=lTasks(ch,s);
+  const keep=tab=='task'?'tasks':tab;body+=`<div class="nav">${k?`<button class="btn q" data-go="l/${ORDER[k-1]}/${who}/${keep}">Previous: ${f(C[ORDER[k-1]].title)}</button>`:'<span></span>'}${k<ORDER.length-1?`<button class="btn" data-go="l/${ORDER[k+1]}/${who}/${keep}">Next: ${f(C[ORDER[k+1]].title)}</button>`:''}</div>`}
+ gnav('',whoSel(who));app.innerHTML=`<div class="desk les">${lSide(ch,who,s)}<section class="pane">${head}${body}</section></div>`;syncCards();
+ const cur=document.querySelector('.side .sl [aria-current]');if(cur&&cur.offsetParent){const b=cur.closest('.side');b.scrollTop=cur.offsetTop-b.clientHeight/2}
+ if(tab=='tasks'&&p[4]){const x=document.getElementById('k'+p[4]);if(x)requestAnimationFrame(()=>x.scrollIntoView())}}
+document.addEventListener('change',e=>{const t=e.target;if(!t.matches('[data-who],[data-ch]')||t.tagName!='SELECT')return;const p=decodeURIComponent(location.hash.slice(1)).split('/');
+ if(t.matches('[data-ch]')){go(`l/${t.value}/${p[2]||'all'}${p[3]&&p[3]!='task'?'/'+p[3]:''}`);return}
+ const y=scrollY,tab=p[3]=='task'?'/tasks/'+p[4]:p[3]?'/'+p[3]:'';history.pushState(null,'',`#l/${p[1]||'o'}/${t.value}${tab}`);render().then(()=>{if(p[3]!='task')scrollTo(0,y)})});
+
+/* ---------- student: jump to a section of the chapter ---------- */
+const SHORT={before:'Before',while:'While listening',after:'After',vocab:'Vocabulary',mw:'Words',grammar:'Grammar',discuss:'Discussion',star:'Challenge'};
+function secList(id){const o=[];C[id].secs.forEach(s=>{if(!s.title)return;const a=s.ex.filter(AUTO);o.push({k:s.k,t:s.title,n:a.length,d:a.filter(e=>S[e.id]&&S[e.id].done).length});if(s.k=='vocab'&&chWords(id).length)o.push({k:'mw',t:'Words of this chapter',n:0,d:0})});return o}
+const secNote=x=>x.k=='mw'?'For NOEON Words':x.k=='discuss'?'For your lesson':x.d>=x.n?'Done':`${x.d} of ${x.n} checked`;
+const isDone=x=>x.n>0&&x.d>=x.n;
+const TICK='<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>';
+function secMap(id){const L=secList(id);if(L.length<2)return '';const next=autoOf(id).find(e=>!(S[e.id]&&S[e.id].done)),any=autoOf(id).some(e=>S[e.id]&&S[e.id].done);
+ return `<nav class="smap" id="smap" aria-label="Sections of this chapter"><div>${L.map(x=>`<button data-j="${x.k}" class="${isDone(x)?'dn':''}"><b>${f(x.t)}</b><span>${isDone(x)?TICK:''}${secNote(x)}</span></button>`).join('')}</div>${next&&any?`<button class="btn" data-x="${next.id}">Continue: task ${next.n}</button>`:''}</nav>`}
+const secBar=id=>secList(id).map(x=>`<button data-j="${x.k}" class="${isDone(x)?'dn':''}">${SHORT[x.k]||f(x.t)}${isDone(x)?TICK+'<span class="sr">done</span>':''}</button>`).join('');
+function syncSecs(){const m=document.getElementById('smap'),b=document.querySelector('.secs');const id=decodeURIComponent(location.hash.slice(1));if(!C[id])return;if(m)m.outerHTML=secMap(id);if(b){const x=b.scrollLeft;b.innerHTML=secBar(id);b.scrollLeft=x;spy()}}
+let spyT=0;function spy(){spyT=0;const b=document.querySelector('.secs,.chips.stick');if(!b)return;let cur='';b.querySelectorAll('[data-j]').forEach(x=>{const h=document.getElementById('s-'+x.dataset.j)||document.getElementById(x.dataset.j);if(h&&h.getBoundingClientRect().top<150)cur=x.dataset.j});
+ b.querySelectorAll('[data-j]').forEach(x=>{const on=x.dataset.j==cur;if(on!=(x.getAttribute('aria-current')=='true')){if(on){x.setAttribute('aria-current','true');b.scrollLeft=x.offsetLeft-b.offsetLeft-(b.clientWidth-x.offsetWidth)/2}else x.removeAttribute('aria-current')}})}
+addEventListener('scroll',()=>{if(!spyT)spyT=requestAnimationFrame(spy)},{passive:true});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b){const x=document.getElementById('x'+b.dataset.x);if(x)x.scrollIntoView()}});
 /* ---------- server ---------- */
 const SB_URL='https://sbpqwwsnvbpfwqoxfpza.supabase.co',SB_KEY='sb_publishable_H3ue62zAaSeDFN2UGcfcWA_HlMlw2-5';
 const sb=window.__SB__||supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'noeon-books-auth'}});
@@ -822,9 +892,9 @@ async function startSession(user){ME=user;S={};
   first:r.first_at?{r:r.first_score,t:r.first_total,at:r.first_at,v:r.first_answers||{}}:undefined}});
  Object.keys(S).forEach(k=>{if(S[k].dirty||!rows)fresh[k]=S[k]});S=fresh;
  save();flush();render()}
-function endSession(){document.body.classList.remove('wide','tbar','root');wclose();ME=null;PROF=null;S={};TD=null;LINKS=null;ACC={};SHELF=[];B=null;TEACHERS=[];PENDING='';MODE='in';render()}
+function endSession(){document.body.classList.remove('wide','tbar','root');wclose();ME=null;PROF=null;S={};TD=null;LINKS=null;RST={};WHOSEL='';ACC={};SHELF=[];B=null;TEACHERS=[];PENDING='';MODE='in';render()}
 async function signOut(){await flush();if(Object.values(S).some(x=>x.dirty)&&!confirm('Some answers have not reached the server yet. Sign out anyway? They will stay on this device.'))return;
- if(!Object.values(S).some(x=>x.dirty))try{localStorage.removeItem(ckey());Object.keys(localStorage).filter(k=>k.endsWith(':'+ME.id)&&(k.startsWith('books-data:')||k.startsWith('books-last:'))).forEach(k=>localStorage.removeItem(k))}catch(e){}
+ if(!Object.values(S).some(x=>x.dirty))try{localStorage.removeItem(ckey());Object.keys(localStorage).filter(k=>k.endsWith(':'+ME.id)&&(k.startsWith('books-data:')||k.startsWith('books-last:')||k.startsWith('books-who:'))).forEach(k=>localStorage.removeItem(k))}catch(e){}
  await sb.auth.signOut();endSession();history.replaceState(null,'',location.pathname+location.search)}
 
 /* ---------- sign in / sign up ---------- */
@@ -887,14 +957,14 @@ function home(){const T=B.theme;const row=id=>{const c=C[id],n=/^\d/.test(id),p=
  <div class="list">${ORDER.map(row).join('')}</div>
  <p class="small">For the listening tasks, read the task first, listen once without writing, and then listen again. NS means “not stated”: the chapter does not give this information. Your answers are saved to your account${TEACHERS.length?`, and ${q(TEACHERS.join(', '))} can see them`:''}.</p>
  ${T.credit?`<p class="small">${f(T.credit)}</p>`:''}`}
-function top_(id){const c=C[id];document.getElementById('top').innerHTML=c?`<nav class="top"><div><button class="home" data-go="">All chapters</button>${c.secs.filter(s=>s.title).map(s=>`<button data-j="${s.k}">${s.title.replace(' listening','')}</button>`).join('')}</div></nav>`:''}
+function top_(id){const c=C[id];document.getElementById('top').innerHTML=c?`<nav class="top"><div><button class="home" data-go="" aria-label="All chapters"><span class="lng">All chapters</span><span class="sht" aria-hidden="true">‹ ${isNum(id)?id:''}</span></button><span class="secs">${secBar(id)}</span></div></nav>`:''}
 function testBox(){const es=C.FT.secs[0].ex;if(!ftDone())return '';let r=0,t=0;es.forEach(e=>{const m=marks(e);fields(e).forEach(x=>{t++;if(m[x.k])r++})});const g=r>=t*.9?'Excellent':r>=t*.75?'Good':r>=t*.6?'Satisfactory':'Go back to the reviews and try again';return `<div class="result" id="res"><strong>${r} out of ${t}</strong>${g}. The correct answers are shown below.</div>`}
 function chap(id){const c=C[id],n=/^\d/.test(id);top_(id);const k=ORDER.indexOf(id);
- return `<h1>${n?`<span class="num">${id}</span>`:''}${f(c.title)}</h1>${tabsHTML(id,'x')}<p class="intro">${f(c.intro)}</p>${listenCard(id)}${id=='FT'?testBox():''}`+c.secs.map(s=>`${s.title?`<h2 id="s-${s.k}"${s.k=='while'&&hasAudio(id)?' class="hw"':''}>${s.title}${s.k=='grammar'?': '+f(c.grammar[0].toLowerCase()+c.grammar.slice(1)):''}${s.k=='while'&&hasAudio(id)?`<button class="btn q sm" data-a="aplay" data-ch="${id}">Play the chapter</button>`:''}${s.k=='star'?STARH:''}</h2>${s.k=='star'?STARP:''}`:''}${s.box?`<div class="gbox"><h4>${f(s.box.t)}</h4><ul>${s.box.i.map(x=>`<li>${f(x)}</li>`).join('')}</ul></div>`:''}${s.ex.map(exHTML).join('')}${s.k=='vocab'?wordsBox(id):''}`).join('')
+ return `<h1>${n?`<span class="num">${id}</span>`:''}${f(c.title)}</h1>${tabsHTML(id,'x')}<p class="intro">${f(c.intro)}</p>${secMap(id)}${listenCard(id)}${id=='FT'?testBox():''}`+c.secs.map(s=>`${s.title?`<h2 id="s-${s.k}"${s.k=='while'&&hasAudio(id)?' class="hw"':''}>${s.title}${s.k=='grammar'?': '+f(c.grammar[0].toLowerCase()+c.grammar.slice(1)):''}${s.k=='while'&&hasAudio(id)?`<button class="btn q sm" data-a="aplay" data-ch="${id}">Play the chapter</button>`:''}${s.k=='star'?STARH:''}</h2>${s.k=='star'?STARP:''}`:''}${s.box?`<div class="gbox"><h4>${f(s.box.t)}</h4><ul>${s.box.i.map(x=>`<li>${f(x)}</li>`).join('')}</ul></div>`:''}${s.ex.map(exHTML).join('')}${s.k=='vocab'?wordsBox(id):''}`).join('')
  +(id=='FT'?`<div class="act" style="padding:0">${ftDone()?'<button class="btn q" data-a="ftreset">Take the test again</button>':'<button class="btn" data-a="finish">Finish the test</button><span class="score" id="warn" role="status"></span>'}</div>`:'')
  +`<div class="nav">${k?`<button class="btn q" data-go="${ORDER[k-1]}">Previous: ${f(C[ORDER[k-1]].title)}</button>`:'<span></span>'}${k<ORDER.length-1?`<button class="btn" data-go="${ORDER[k+1]}">Next: ${f(C[ORDER[k+1]].title)}</button>`:''}</div>`}
 function check(id){const e=E[id],s=st(id),fs=fields(e);s.done=true;s.show=false;s.att=(s.att||0)+1;
- if(!s.first){const m=marks(e,s);s.first={r:fs.filter(x=>m[x.k]).length,t:fs.length,at:new Date().toISOString(),v:JSON.parse(JSON.stringify(s.v||{}))}}mark(id);refreshWords()}
+ if(!s.first){const m=marks(e,s);s.first={r:fs.filter(x=>m[x.k]).length,t:fs.length,at:new Date().toISOString(),v:JSON.parse(JSON.stringify(s.v||{}))}}mark(id);refreshWords();syncSecs()}
 
 /* ---------- routing ---------- */
 const app=document.getElementById('app');let LOADING=false;
@@ -904,14 +974,13 @@ async function render(){let id=decodeURIComponent(location.hash.slice(1));wclose
  if(!BOOK){if(PROF.role=='teacher'&&!id){id='t';history.replaceState(null,'','#t')}
   if(id=='t'||id.startsWith('t/')){if(PROF.role!='teacher'){location.hash='';return}return rRender(id)}
   document.body.classList.remove('wide','tbar','root');document.getElementById('top').innerHTML='';app.innerHTML=catalog();return}
- if(id=='teacher'||id.startsWith('teacher/')){history.replaceState(null,'','#t');return render()}
- if(id=='t'||id.startsWith('t/')){if(PROF.role!='teacher'){location.hash='';return}return tRender(id)}
- document.body.classList.remove('wide','tbar');
+ if(id=='t'||id.startsWith('t/')||id=='l'||id.startsWith('l/')){if(PROF.role!='teacher'){location.hash='';return}const r=route(id);if(r!==id)history.replaceState(null,'','#'+r);return lRender(r)}
+ document.body.classList.remove('wide','tbar','root');
  const tx=id.match(/^(\d+)\/text$/);
  if(tx&&C[tx[1]]){top_('');document.getElementById('top').innerHTML='<nav class="top"><div><button class="home" data-go="">All chapters</button></div></nav>';if(!TXT[tx[1]])app.innerHTML='<p class="muted">Loading the chapter…</p>';const h=await sText(tx[1]);if(decodeURIComponent(location.hash.slice(1))!==id)return;app.innerHTML=h;syncCards();return}
  if(C[id])try{localStorage.setItem(lastKey(),JSON.stringify({b:BOOK,c:id}))}catch(e){}
- app.innerHTML=C[id]?chap(id):home();syncCards();document.querySelectorAll('[data-bank]').forEach(used)}
-function go(id){const keep=id.startsWith('t/s/')&&id.split('/').length==4,cur=location.hash.slice(1),same=keep&&cur.startsWith('t/s/')&&cur.split('/').length==4&&cur.split('/')[2]==id.split('/')[2];if(cur===id){render()}else{try{history[same?'replaceState':'pushState'](null,'','#'+id)}catch(e){location.hash=id}render()}if(!keep){scrollTo(0,0);app.focus({preventScroll:true})}}
+ app.innerHTML=C[id]?chap(id):home();syncCards();spy();document.querySelectorAll('[data-bank]').forEach(used)}
+function go(id){id=route(id);const cur=location.hash.slice(1),keep=!BOOK&&id.startsWith('t/s/')&&cur.startsWith('t')&&innerWidth>900,same=false;if(cur===id){render()}else{try{history[same?'replaceState':'pushState'](null,'','#'+id)}catch(e){location.hash=id}render()}if(!keep){scrollTo(0,0);app.focus({preventScroll:true})}}
 addEventListener('popstate',render);addEventListener('hashchange',render);
 function redraw(id){const o=document.getElementById('x'+id);const t=document.createElement('div');t.innerHTML=exHTML(E[id]);o.replaceWith(t.firstElementChild);const n=document.getElementById('x'+id),b=n.querySelector('[data-bank]');if(b)used(b);const a=n.querySelector('[data-a="check"]');if(a)a.focus({preventScroll:true})}
 function used(b){const s=b.closest('.ex'),vals=[...s.querySelectorAll('input.gap')].map(i=>norm(i.value));b.querySelectorAll('button').forEach(x=>x.classList.toggle('used',vals.includes(norm(x.dataset.w))))}
@@ -926,20 +995,20 @@ document.addEventListener('click',ev=>{const tr=ev.target.closest('tr.click');if
  const b=ev.target.closest('button');if(!b)return;
  if(b.dataset.mode){MODE=b.dataset.mode;render();const i=app.querySelector('input');if(i)i.focus();return}
  if(b.dataset.go!=null)return go(b.dataset.go);
- if(b.dataset.j){document.getElementById('s-'+b.dataset.j).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+ if(b.dataset.j){(document.getElementById('s-'+b.dataset.j)||document.getElementById(b.dataset.j)).scrollIntoView();return}
  const x=b.closest('.ex');
  if(b.dataset.w){const g=[...x.querySelectorAll('input.gap')],t=last&&x.contains(last)&&(!last.value||document.activeElement===last)?last:g.find(i=>!i.value);if(t){t.value=b.dataset.w;store(t);last=null}return}
  const a=b.dataset.a;if(!a)return;
  if(a=='out')return signOut();
  if(a=='again'){return startSession(ME)}
- if(a=='trefresh'){TD=null;LINKS=null;return render()}
+ if(a=='trefresh'){TD=null;LINKS=null;RST={};return render()}
  if(a=='print'){return window.print()}
  if(a=='aplay'){return aPlay(b.dataset.ch)}
  if(a=='tvclose'||a=='install'||a=='instoff')return;
  const id=x&&x.dataset.e;
  if(a=='check'){check(id);redraw(id)}
  if(a=='show'){st(id).show=true;st(id).peek=true;mark(id);redraw(id)}
- if(a=='reset'){const o=st(id);S[id]={v:{},done:false,show:false,peek:o.peek,first:o.first,att:o.att};mark(id);redraw(id)}
+ if(a=='reset'){const o=st(id);S[id]={v:{},done:false,show:false,peek:o.peek,first:o.first,att:o.att};mark(id);redraw(id);refreshWords();syncSecs()}
  if(a=='finish'){const es=C.FT.secs[0].ex;let miss=0;es.forEach(e=>Object.values(marks(e)).forEach(v=>v===null&&miss++));if(miss&&!arm){arm=1;document.getElementById('warn').textContent=`${miss} ${miss==1?'answer is':'answers are'} missing. Press again to finish anyway.`;return}arm=0;es.forEach(e=>{check(e.id);S[e.id].show=true;mark(e.id)});render();scrollTo(0,0)}
  if(a=='ftreset'){C.FT.secs[0].ex.forEach(e=>{const o=st(e.id);S[e.id]={v:{},done:false,show:false,peek:o.peek,first:o.first,att:o.att};mark(e.id)});render();scrollTo(0,0)}});
 
