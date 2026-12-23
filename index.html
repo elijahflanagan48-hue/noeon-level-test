@@ -219,6 +219,8 @@ button,label,select,input,a,[role=button]{-webkit-tap-highlight-color:transparen
 }
 @media(display-mode:standalone){.top{padding-top:env(safe-area-inset-top)} .home-top,.bar{padding-top:max(0px,env(safe-area-inset-top))}}
 @media(max-width:380px){h1{font-size:31px} .tabbar button{font-size:11px}}
+/* star tasks */
+.star{width:.78em;height:.78em;margin-left:.4em;vertical-align:-.04em;fill:var(--w);stroke:var(--p);stroke-width:1.1;stroke-linejoin:round} .starp{margin:-6px 0 18px;color:var(--g);font-size:16px} .cell.sx{border-radius:15px}
 /* jars: Leyden jars that fill with electricity (Frankenstein) */
 .jars{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 14px;margin:0 0 34px;padding:0;list-style:none}
 .jar{position:relative;display:block;width:100%;background:none;border:0;padding:0} .jar svg{display:block;width:100%;max-width:112px;margin:0 auto;overflow:visible}
@@ -284,11 +286,13 @@ const BOOK=(location.pathname.match(/^\/([a-z0-9-]{2,40})\/?$/)||[])[1]||'';
 const AUDIO_URL=id=>(window.__AUDIO__||'/audio/'+BOOK+'/')+id;
 let DATA=[],ORDER=[],C={},E={},B=null,BOOKERR='',MYTEXTS=[],NUMS=[];
 let secOf={},AUTOS=[],EXLIST=[];const STXT={};
+/* star tasks (section 'star') are optional: they never count towards progress */
+const STAR=e=>secOf[e.id]=='star',STARH='<svg class="star" viewBox="0 0 20 20" role="img" aria-label="star task"><path d="M10 1.6l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L10 15l-5.3 2.8 1.1-5.9L1.5 7.8l5.9-.8z"/></svg>',STARP='<p class="starp">Optional and harder: these tasks are for level B2. They do not change the percentage of the chapter.</p>';
 const isNum=id=>/^\d+$/.test(id);
 function setBook(meta,main,teach){B=meta;DATA=main.chapters;ORDER=main.order;NUMS=ORDER.filter(isNum);
  C=Object.fromEntries(DATA.map(c=>[c.id,c]));E={};secOf={};
  DATA.forEach(c=>{c.notes=teach&&teach.notes[c.id]||[];c.secs.forEach(s=>s.ex.forEach(e=>{E[e.id]=e;e.ch=c.id;secOf[e.id]=s.k}))});
- AUTOS=Object.values(E).filter(AUTO);EXLIST=ORDER.flatMap(id=>C[id].secs.flatMap(s=>s.ex));
+ AUTOS=Object.values(E).filter(e=>AUTO(e)&&!STAR(e));EXLIST=ORDER.flatMap(id=>C[id].secs.flatMap(s=>s.ex));
  EXLIST.forEach(e=>STXT[e.id]=searchText(e));theme(meta.theme,meta.title)}
 /* ---------- look of the book ---------- */
 const VARS={p:'--p',w:'--w',ink:'--ink',g:'--g',r:'--r',t:'--t',ph:'--ph',mk:'--mk'};
@@ -324,7 +328,7 @@ function exHTML(e,n){const s=st(e.id);let h='';const its=e.items;
  let act='';if(AUTO(e)){const fs=fields(e),m=marks(e),r=fs.filter(x=>m[x.k]).length;
   if(!FT(e))act=`<div class="act"><button class="btn" data-a="check">Check answers</button>${s.done&&r<fs.length&&!s.show?'<button class="btn q" data-a="show">Show answers</button>':''}${s.done?'<button class="btn q" data-a="reset">Start again</button>':''}<span class="score" role="status">${s.done?`${r} out of ${fs.length}${r==fs.length?'. Well done!':''}`:''}</span></div>`;
   else if(s.done)act=`<div class="act"><span class="score">${r} out of ${fs.length}</span></div>`}
- return `<section class="ex" id="x${e.id}" data-e="${e.id}"><h3><span>${e.n}</span>${f(e.t)}</h3><p class="ins">${f(e.ins)}</p>${h}${act}</section>`}
+ return `<section class="ex" id="x${e.id}" data-e="${e.id}"><h3><span>${e.n}</span>${f(e.t)}${STAR(e)?STARH:''}</h3><p class="ins">${f(e.ins)}</p>${h}${act}</section>`}
 /* ---------- audio player ---------- */
 const AU={el:null,ch:null,err:false};
 const AKEY='books-audio-'+BOOK+'-';
@@ -389,8 +393,8 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.sca
 let LASTTAP=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-LASTTAP<300&&!e.target.closest('input,textarea,select'))e.preventDefault();LASTTAP=n},{passive:false});
 /* ---------- teacher area ---------- */
 let TD=null,TVIEW='first',TQ='';
-const SKILL={while:'Listening',after:'Understanding',vocab:'Vocabulary',grammar:'Grammar',review:'Reviews',test:'Final test',before:'Before listening'};
-const SECNAME={before:'Before listening',while:'While listening',after:'After listening',vocab:'Vocabulary',grammar:'Grammar',discuss:'Discussion',review:'Review',test:'Final test'};
+const SKILL={while:'Listening',after:'Understanding',vocab:'Vocabulary',grammar:'Grammar',review:'Reviews',test:'Final test',before:'Before listening',star:'Challenge'};
+const SECNAME={before:'Before listening',while:'While listening',after:'After listening',vocab:'Vocabulary',grammar:'Grammar',discuss:'Discussion',star:'Challenge',review:'Review',test:'Final test'};
 const TYNAME={gap:'Gap fill',choose:'Choose the word',transform:'Transformation',tfn:'True / false / not stated',class:'Who is it?',mc:'Multiple choice',match:'Matching',order:'Ordering',swap:'Correct the detail',fix:'Error correction',open:'Open questions',talk:'Discussion'};
 const chName=id=>id?(/^\d/.test(id)?'Chapter '+id:C[id].title):'';
 const chFull=id=>(/^\d/.test(id)?id+'. ':'')+C[id].title;
@@ -415,8 +419,8 @@ async function tload(force){if(TD&&!force&&Date.now()-TD.at<60000)return TD;
  Object.values(ex).forEach(x=>x.p=pct(x.a,x.b));
  return TD={at:Date.now(),students,ex}}
 function sumUp(s){const R=Object.values(s.rows);let fr=0,ft=0;const sk={};
- R.forEach(r=>{if(r.first_at&&r.first_total){fr+=r.first_score;ft+=r.first_total;const k=SKILL[secOf[r.ex_id]]||'Other';(sk[k]=sk[k]||[0,0])[0]+=r.first_score;sk[k][1]+=r.first_total}});
- s.done=R.filter(r=>r.done&&AUTO(E[r.ex_id])).length;s.acc=pct(fr,ft);s.skills=sk;
+ R.forEach(r=>{if(r.first_at&&r.first_total){if(!STAR(E[r.ex_id])){fr+=r.first_score;ft+=r.first_total}const k=SKILL[secOf[r.ex_id]]||'Other';(sk[k]=sk[k]||[0,0])[0]+=r.first_score;sk[k][1]+=r.first_total}});
+ s.done=R.filter(r=>r.done&&AUTO(E[r.ex_id])&&!STAR(E[r.ex_id])).length;s.acc=pct(fr,ft);s.skills=sk;
  s.last=R.reduce((a,r)=>r.updated_at>a?r.updated_at:a,'');
  const lastRow=R.find(r=>r.updated_at===s.last);s.lastCh=lastRow?E[lastRow.ex_id].ch:null;
  s.written=R.filter(r=>E[r.ex_id].ty=='open'&&Object.values(r.answers||{}).some(v=>String(v).trim())).length;
@@ -441,7 +445,7 @@ function tHome(){const T=TD,act=T.students.filter(s=>s.last),idle=T.students.fil
  const week=act.filter(s=>Date.now()-new Date(s.last)<7*864e5).length;
  const quiet=act.filter(s=>Date.now()-new Date(s.last)>=7*864e5);
  const recent=act.flatMap(s=>Object.values(s.rows).map(r=>({s,r}))).sort((a,b)=>b.r.updated_at.localeCompare(a.r.updated_at)).slice(0,10);
- const hard=Object.entries(T.ex).filter(([,x])=>x.n).map(([id,x])=>({id,...x})).sort((a,b)=>a.p-b.p||b.n-a.n).slice(0,6);
+ const hard=Object.entries(T.ex).filter(([id,x])=>x.n&&!STAR(E[id])).map(([id,x])=>({id,...x})).sort((a,b)=>a.p-b.p||b.n-a.n).slice(0,6);
  const skills={};act.forEach(s=>Object.entries(s.skills).forEach(([k,v])=>{(skills[k]=skills[k]||[0,0])[0]+=v[0];skills[k][1]+=v[1]}));
  const tests=act.filter(s=>s.test!=null);
  return `<h1>Overview</h1>${installHint()}
@@ -465,7 +469,7 @@ function tStudents(){const T=TD,act=T.students.filter(s=>s.last),idle=T.students
  ${act.map(s=>`<tr class="click" data-go="t/s/${s.id}" tabindex="0"><td class="nm">${q(s.name)}</td><td class="nr">${meter(pct(s.done,AUTOS.length))}${s.done} of ${AUTOS.length}</td><td class="nr">${s.acc==null?'<span class="muted">none</span>':s.acc+'%'}</td><td class="nr">${s.written||'<span class="muted">none</span>'}</td><td class="nr">${s.test==null?'<span class="muted">not taken</span>':s.test+' / '+FTN()}</td><td class="nr">${when(s.last)}<br><span class="muted">${chName(s.lastCh)}</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Nobody has started yet.</p>'}
  ${idle.length?`<h2>Not started yet</h2><p>${idle.map(s=>`<button class="link" data-go="t/s/${s.id}">${q(s.name)}</button>`).join(', ')}</p>`:''}`}
 function cls(r){if(!r||!r.first_at||!r.first_total)return r&&r.done?'c2':'';const p=r.first_score/r.first_total;return p>=.8?'c3':p>=.5?'c2':'c1'}
-const LEGEND=`<div class="legend"><span><i class="cell c3"></i>80% or more on the first try</span><span><i class="cell c2"></i>50 to 79%</span><span><i class="cell c1"></i>under 50%</span><span><i class="cell"></i>not checked</span><span><i class="cell op has"></i>written answer</span></div>`;
+const LEGEND=`<div class="legend"><span><i class="cell c3"></i>80% or more on the first try</span><span><i class="cell c2"></i>50 to 79%</span><span><i class="cell c1"></i>under 50%</span><span><i class="cell"></i>not checked</span><span><i class="cell op has"></i>written answer</span><span><i class="cell sx"></i>star task (optional)</span></div>`;
 function tStudent(uid,ex){const s=TD.students.find(x=>x.id==uid);if(!s)return crumbs([['t/students','Students'],['','Not found']])+'<p>This student is not linked to you.</p>';
  const sk=['Listening','Understanding','Vocabulary','Grammar','Reviews','Final test'].filter(k=>s.skills[k]);
  return crumbs([['t/students','Students'],['',q(s.name)]])+`<div class="kh"><h1>${q(s.name)}</h1><a class="btn q" href="/#t/s/${uid}/${BOOK}">Books and texts</a></div>
@@ -475,7 +479,7 @@ function tStudent(uid,ex){const s=TD.students.find(x=>x.id==uid);if(!s)return cr
  <div class="tw"><table class="tt grid"><tbody>${ORDER.map(id=>{const es=C[id].secs.flatMap(x=>x.ex).filter(e=>e.ty!='talk');
   return `<tr><td style="width:12em">${f(chFull(id))}</td><td><div class="cells">${es.map(e=>{const r=s.rows[e.id],op=e.ty=='open',has=op&&r&&Object.values(r.answers||{}).some(v=>String(v).trim());
    const lab=op?(has?'written answer':'no written answer'):r&&r.first_at?`first try ${r.first_score} of ${r.first_total}`:'not checked';
-   return `<button class="cell ${op?'op'+(has?' has':''):cls(r)}" data-go="t/s/${uid}/${e.id}" title="${q(e.t)}: ${lab}" aria-label="Task ${e.n}, ${q(e.t)}: ${lab}" ${ex==e.id?'aria-current="true"':''}>${e.n}</button>`}).join('')}</div>${ex&&E[ex]&&E[ex].ch==id?tEx(s,ex):''}</td></tr>`}).join('')}</tbody></table></div>`}
+   return `<button class="cell ${op?'op'+(has?' has':''):cls(r)}${STAR(e)?' sx':''}" data-go="t/s/${uid}/${e.id}" title="${q(e.t)}: ${lab}" aria-label="Task ${e.n}, ${q(e.t)}: ${lab}" ${ex==e.id?'aria-current="true"':''}>${e.n}</button>`}).join('')}</div>${ex&&E[ex]&&E[ex].ch==id?tEx(s,ex):''}</td></tr>`}).join('')}</tbody></table></div>`}
 function shown(e,x,v){if(v==null||v==='')return '<span class="muted">empty</span>';const it=e.items[x.i];let t=v;
  if(x.k.includes('.')){const g=it.s[+x.k.split('.')[1]];if(g.o)t=g.o[v]}
  else if(e.ty=='tfn')t=['T','F','NS'][v];else if(e.ty=='class')t=e.opts[v];else if(e.ty=='mc')t=it.o[v];else if(e.ty=='match')t=L[v];
@@ -514,7 +518,7 @@ function bankLine(e){if(!e.bank)return '';const ans=new Set(e.items.flatMap(it=>
  return `<p class="bank">${e.bank.map(w=>ans.has(norm(w))?`<span>${f(w)}</span>`:`<span class="wo" title="Extra word">${f(w)}</span>`).join('')}</p>`}
 function statBadge(e){const x=TD&&TD.ex[e.id];if(!x)return `<span class="muted small">no answers yet</span>`;
  return `<span class="small">${x.p!=null?x.p+'% right on the first try, ':''}${x.touched} ${x.touched==1?'student':'students'}</span>`}
-function keyBlock(e,link){return `<section class="kx" id="k${e.id}"><div class="kh"><h3><span>${e.n}</span>${f(e.t)}</h3>${link?`<button class="btn q sm" data-go="t/ex/${e.id}">Group answers</button>`:''}</div>
+function keyBlock(e,link){return `<section class="kx" id="k${e.id}"><div class="kh"><h3><span>${e.n}</span>${f(e.t)}${STAR(e)?STARH:''}</h3>${link?`<button class="btn q sm" data-go="t/ex/${e.id}">Group answers</button>`:''}</div>
  <p class="ins">${f(e.ins)} <span class="muted">(${TYNAME[e.ty].toLowerCase()})</span>${link?'<br>'+statBadge(e):''}</p>${e.opts&&e.ty=='class'?`<p class="small muted">Options: ${e.opts.map(f).join(', ')}</p>`:''}${bankLine(e)}${keyItems(e)}</section>`}
 function searchText(e){return [e.t,e.ins,...e.items.map(it=>[it.q,it.l,it.r,it.x,...(it.s||[]).map(g=>typeof g=='string'?g:(g.a||g.o||[]).join(' '))].join(' '))].join(' ').toLowerCase()}
 function tBook(){return `<h1>Answer keys</h1><p class="lead" style="font-size:19px">The teacher’s book with every task, its correct answers and explanations. Choose a chapter or search for a task.</p>
@@ -719,7 +723,7 @@ const lastKey=()=>'books-last:'+ME.id;
 async function loadShelf(){const {data,error}=await sb.from('reader_books').select('slug,title,level,position,chapters,theme').order('position');if(error)throw error;SHELF=data||[];
  if(PROF.role!='teacher')await loadAcc();
  SHELF.forEach(b=>b.done=0);const rows=await pages(()=>sb.from('reader_progress').select('book,ex_id,done').eq('user_id',ME.id).eq('done',true).order('book').order('ex_id'));
- SHELF.forEach(b=>{const n={};rows.forEach(r=>{if(r.book==b.slug){const c=r.ex_id.replace(/-\d+$/,'');n[c]=(n[c]||0)+1}});b.done=b.chapters.filter(c=>isNum(c.id)&&c.auto&&(n[c.id]||0)>=c.auto).length})}
+ SHELF.forEach(b=>{const n={};rows.forEach(r=>{if(r.book==b.slug){const [,c,k]=r.ex_id.match(/^(.*)-(\d+)$/)||[],m=b.chapters.find(x=>x.id==c);if(m&&!(m.last&&+k>m.last))n[c]=(n[c]||0)+1}});b.done=b.chapters.filter(c=>isNum(c.id)&&c.auto&&(n[c.id]||0)>=c.auto).length})}
 const nch=b=>b.chapters.filter(c=>isNum(c.id)).length;
 const plural=(n,w)=>n+' '+w+(n==1?'':'s');
 function card(b,sub,href){const t=b.theme,in_=`<div class="cov" style="background:${q(t.p)}"><span style="font-family:${t.font?`'${q(t.font.family)}',`:''}Spectral,Georgia,serif">${f(b.title)}</span>${t.cover||''}</div><b>${f(b.title)}</b><span class="muted">${f(b.level)}, ${plural(nch(b),'chapter')}</span><span class="cs">${sub}</span>`;
@@ -870,7 +874,7 @@ async function addCode(form){const code=new FormData(form).get('code').toUpperCa
 
 /* ---------- student pages ---------- */
 function marks(e,s){s=s||st(e.id);const m={};fields(e).forEach(x=>{const v=(s.v||{})[x.k];m[x.k]=(v==null||v==='')?null:x.ok(v)});return m}
-function prog(c){const a=c.secs.flatMap(s=>s.ex).filter(AUTO);return a.filter(e=>S[e.id]&&S[e.id].done).length/a.length}
+function prog(c){const a=c.secs.flatMap(s=>s.ex).filter(e=>AUTO(e)&&!STAR(e));return a.filter(e=>S[e.id]&&S[e.id].done).length/a.length}
 function bar(){const t=PROF.role=='teacher';
  return `<div class="bar"><a class="link" href="/" style="margin-right:auto">All books</a><span>Signed in as <b>${q(PROF.display_name)}</b></span>${t?'<button class="btn" data-go="t">Teacher area</button>':''}<button class="link" data-a="out">Sign out</button></div>`}
 function codeBox(){if(PROF.role=='teacher')return '';
@@ -886,7 +890,7 @@ function home(){const T=B.theme;const row=id=>{const c=C[id],n=/^\d/.test(id),p=
 function top_(id){const c=C[id];document.getElementById('top').innerHTML=c?`<nav class="top"><div><button class="home" data-go="">All chapters</button>${c.secs.filter(s=>s.title).map(s=>`<button data-j="${s.k}">${s.title.replace(' listening','')}</button>`).join('')}</div></nav>`:''}
 function testBox(){const es=C.FT.secs[0].ex;if(!ftDone())return '';let r=0,t=0;es.forEach(e=>{const m=marks(e);fields(e).forEach(x=>{t++;if(m[x.k])r++})});const g=r>=t*.9?'Excellent':r>=t*.75?'Good':r>=t*.6?'Satisfactory':'Go back to the reviews and try again';return `<div class="result" id="res"><strong>${r} out of ${t}</strong>${g}. The correct answers are shown below.</div>`}
 function chap(id){const c=C[id],n=/^\d/.test(id);top_(id);const k=ORDER.indexOf(id);
- return `<h1>${n?`<span class="num">${id}</span>`:''}${f(c.title)}</h1>${tabsHTML(id,'x')}<p class="intro">${f(c.intro)}</p>${listenCard(id)}${id=='FT'?testBox():''}`+c.secs.map(s=>`${s.title?`<h2 id="s-${s.k}"${s.k=='while'&&hasAudio(id)?' class="hw"':''}>${s.title}${s.k=='grammar'?': '+f(c.grammar[0].toLowerCase()+c.grammar.slice(1)):''}${s.k=='while'&&hasAudio(id)?`<button class="btn q sm" data-a="aplay" data-ch="${id}">Play the chapter</button>`:''}</h2>`:''}${s.box?`<div class="gbox"><h4>${f(s.box.t)}</h4><ul>${s.box.i.map(x=>`<li>${f(x)}</li>`).join('')}</ul></div>`:''}${s.ex.map(exHTML).join('')}${s.k=='vocab'?wordsBox(id):''}`).join('')
+ return `<h1>${n?`<span class="num">${id}</span>`:''}${f(c.title)}</h1>${tabsHTML(id,'x')}<p class="intro">${f(c.intro)}</p>${listenCard(id)}${id=='FT'?testBox():''}`+c.secs.map(s=>`${s.title?`<h2 id="s-${s.k}"${s.k=='while'&&hasAudio(id)?' class="hw"':''}>${s.title}${s.k=='grammar'?': '+f(c.grammar[0].toLowerCase()+c.grammar.slice(1)):''}${s.k=='while'&&hasAudio(id)?`<button class="btn q sm" data-a="aplay" data-ch="${id}">Play the chapter</button>`:''}${s.k=='star'?STARH:''}</h2>${s.k=='star'?STARP:''}`:''}${s.box?`<div class="gbox"><h4>${f(s.box.t)}</h4><ul>${s.box.i.map(x=>`<li>${f(x)}</li>`).join('')}</ul></div>`:''}${s.ex.map(exHTML).join('')}${s.k=='vocab'?wordsBox(id):''}`).join('')
  +(id=='FT'?`<div class="act" style="padding:0">${ftDone()?'<button class="btn q" data-a="ftreset">Take the test again</button>':'<button class="btn" data-a="finish">Finish the test</button><span class="score" id="warn" role="status"></span>'}</div>`:'')
  +`<div class="nav">${k?`<button class="btn q" data-go="${ORDER[k-1]}">Previous: ${f(C[ORDER[k-1]].title)}</button>`:'<span></span>'}${k<ORDER.length-1?`<button class="btn" data-go="${ORDER[k+1]}">Next: ${f(C[ORDER[k+1]].title)}</button>`:''}</div>`}
 function check(id){const e=E[id],s=st(id),fs=fields(e);s.done=true;s.show=false;s.att=(s.att||0)+1;
