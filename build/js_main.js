@@ -109,7 +109,7 @@ async function addCode(form){const code=new FormData(form).get('code').toUpperCa
 function marks(e,s){s=s||st(e.id);const m={};fields(e).forEach(x=>{const v=(s.v||{})[x.k];m[x.k]=(v==null||v==='')?null:x.ok(v)});return m}
 function prog(c){const a=c.secs.flatMap(s=>s.ex).filter(e=>AUTO(e)&&!STAR(e));return a.filter(e=>S[e.id]&&S[e.id].done).length/a.length}
 function bar(){const t=PROF.role=='teacher';
- return `<div class="bar"><a class="link" href="/" style="margin-right:auto">All books</a><span>Signed in as <b>${q(PROF.display_name)}</b></span>${t?'<button class="btn" data-go="t">Teacher area</button>':''}<button class="link" data-a="out">Sign out</button></div>`}
+ return `<div class="bar"><a class="link" href="/" style="margin-right:auto">All books</a><span>Signed in as <b>${q(PROF.display_name)}</b></span>${t?'<button class="btn" data-go="t">Teacher area</button>':''}${dnBtn()}<button class="link" data-a="out">Sign out</button></div>`}
 function codeBox(){if(PROF.role=='teacher')return '';
  if(TEACHERS.length&&!PENDING)return '';
  return `<div class="note"><b>Add your teacher’s code</b> so that your teacher can see your progress.<form id="f-code"><input name="code" aria-label="Teacher code" maxlength="12" autocomplete="off"><button class="btn">Add</button></form><p class="err" role="alert" style="margin:8px 0 0">${q(PENDING)}</p></div>`}
@@ -120,7 +120,7 @@ function home(){const T=B.theme;const row=id=>{const c=C[id],n=/^\d/.test(id),p=
  <div class="list">${ORDER.map(row).join('')}</div>
  <p class="small">For the listening tasks, read the task first, listen once without writing, and then listen again. NS means “not stated”: the chapter does not give this information. Your answers are saved to your account${TEACHERS.length?`, and ${q(TEACHERS.join(', '))} can see them`:''}.</p>
  ${T.credit?`<p class="small">${f(T.credit)}</p>`:''}`}
-function top_(id){const c=C[id];document.getElementById('top').innerHTML=c?`<nav class="top"><div><button class="home" data-go="" aria-label="All chapters"><span class="lng">All chapters</span><span class="sht" aria-hidden="true">‹ ${isNum(id)?id:''}</span></button><span class="secs">${secBar(id)}</span></div></nav>`:''}
+function top_(id){const c=C[id];document.getElementById('top').innerHTML=c?`<nav class="top"><div><button class="home" data-go="" aria-label="All chapters"><span class="lng">All chapters</span><span class="sht" aria-hidden="true">‹ ${isNum(id)?id:''}</span></button><span class="secs">${secBar(id)}</span>${dnBtn()}</div></nav>`:''}
 function testBox(){const es=C.FT.secs[0].ex;if(!ftDone())return '';let r=0,t=0;es.forEach(e=>{const m=marks(e);fields(e).forEach(x=>{t++;if(m[x.k])r++})});const g=r>=t*.9?'Excellent':r>=t*.75?'Good':r>=t*.6?'Satisfactory':'Go back to the reviews and try again';return `<div class="result" id="res"><strong>${r} out of ${t}</strong>${g}. The correct answers are shown below.</div>`}
 function chap(id){const c=C[id],n=/^\d/.test(id);top_(id);const k=ORDER.indexOf(id);
  return `<h1>${n?`<span class="num">${id}</span>`:''}${f(c.title)}</h1>${tabsHTML(id,'x')}<p class="intro">${f(c.intro)}</p>${secMap(id)}${listenCard(id)}${id=='FT'?testBox():''}`+c.secs.map(s=>`${s.title?`<h2 id="s-${s.k}"${s.k=='while'&&hasAudio(id)?' class="hw"':''}>${s.title}${s.k=='grammar'?': '+f(c.grammar[0].toLowerCase()+c.grammar.slice(1)):''}${s.k=='while'&&hasAudio(id)?`<button class="btn q sm" data-a="aplay" data-ch="${id}">Play the chapter</button>`:''}${s.k=='star'?STARH:''}</h2>${s.k=='star'?STARP():''}`:''}${s.box?`<div class="gbox"><h4>${f(s.box.t)}</h4><ul>${s.box.i.map(x=>`<li>${f(x)}</li>`).join('')}</ul></div>`:''}${s.ex.map(exHTML).join('')}${s.k=='vocab'?wordsBox(id):''}`).join('')
@@ -140,7 +140,7 @@ async function render(){let id=decodeURIComponent(location.hash.slice(1));wclose
  if(id=='t'||id.startsWith('t/')||id=='l'||id.startsWith('l/')){if(PROF.role!='teacher'){location.hash='';return}const r=route(id);if(r!==id)history.replaceState(null,'','#'+r);return lRender(r)}
  document.body.classList.remove('wide','tbar','root');
  const tx=id.match(/^(\d+)\/text$/);
- if(tx&&C[tx[1]]){top_('');document.getElementById('top').innerHTML='<nav class="top"><div><button class="home" data-go="">All chapters</button></div></nav>';if(!TXT[tx[1]])app.innerHTML='<p class="muted">Loading the chapter…</p>';const h=await sText(tx[1]);if(decodeURIComponent(location.hash.slice(1))!==id)return;app.innerHTML=h;syncCards();return}
+ if(tx&&C[tx[1]]){top_('');document.getElementById('top').innerHTML='<nav class="top"><div><button class="home" data-go="">All chapters</button>'+dnBtn()+'</div></nav>';if(!TXT[tx[1]])app.innerHTML='<p class="muted">Loading the chapter…</p>';const h=await sText(tx[1]);if(decodeURIComponent(location.hash.slice(1))!==id)return;app.innerHTML=h;syncCards();return}
  if(C[id])try{localStorage.setItem(lastKey(),JSON.stringify({b:BOOK,c:id}))}catch(e){}
  app.innerHTML=C[id]?chap(id):home();syncCards();spy();document.querySelectorAll('[data-bank]').forEach(used)}
 function go(id){id=route(id);const cur=location.hash.slice(1),keep=!BOOK&&id.startsWith('t/s/')&&cur.startsWith('t')&&innerWidth>900,same=false;if(cur===id){render()}else{try{history[same?'replaceState':'pushState'](null,'','#'+id)}catch(e){location.hash=id}render()}if(!keep){scrollTo(0,0);app.focus({preventScroll:true})}}

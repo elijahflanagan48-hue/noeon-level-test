@@ -30,7 +30,7 @@ function card(b,sub,href){const t=b.theme,in_=`<div class="cov" style="backgroun
  return href?`<a class="card" href="${href}">${in_}</a>`:`<div class="card shut">${in_}</div>`}
 function catalog(){let last=null;try{last=JSON.parse(localStorage.getItem(lastKey())||'null')}catch(e){}
  const T=PROF.role=='teacher',ok=b=>T||isOpen(accOf(ME.id,b.slug)),lb=last&&SHELF.find(b=>b.slug==last.b&&ok(b)),lc=lb&&lb.chapters.find(c=>c.id==last.c);
- return `<div class="bar"><span>Signed in as <b>${q(PROF.display_name)}</b></span>${T?'<button class="btn" data-go="t">Teacher area</button>':''}<button class="link" data-a="out">Sign out</button></div><h1 class="big">Books</h1><p class="lead">Listen to a chapter, then do the tasks.</p>${installHint()}${codeBox()}
+ return `<div class="bar"><span>Signed in as <b>${q(PROF.display_name)}</b></span>${T?'<button class="btn" data-go="t">Teacher area</button>':''}${dnBtn()}<button class="link" data-a="out">Sign out</button></div><h1 class="big">Books</h1><p class="lead">Listen to a chapter, then do the tasks.</p>${installHint()}${codeBox()}
  ${lc?`<a class="cont" href="/${lb.slug}#${lc.id}"><span><span class="muted">Continue where you stopped</span><b>${f(lb.title)}${isNum(lc.id)?', Chapter '+lc.id:''}: ${f(lc.title)}</b></span><span class="btn">Continue</span></a>`:''}
  ${SHELF.length?`<div class="shelf">${SHELF.map(b=>card(b,ok(b)?(b.done?plural(b.done,'chapter')+' done':'Not started'):accText(accOf(ME.id,b.slug)),ok(b)?'/'+b.slug:'')).join('')}</div>`:`<div class="note"><b>No books yet.</b> ${TEACHERS.length?q(TEACHERS.join(', '))+' has not opened a book for you yet. When a book is open, it will appear here.':'Add your teacher’s code first. Then your teacher can open books for you.'}</div>`}`}
 

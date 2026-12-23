@@ -12,10 +12,9 @@ function setBook(meta,main,teach){B=meta;DATA=main.chapters;ORDER=main.order;NUM
  AUTOS=Object.values(E).filter(e=>AUTO(e)&&!STAR(e));EXLIST=ORDER.flatMap(id=>C[id].secs.flatMap(s=>s.ex));
  EXLIST.forEach(e=>STXT[e.id]=searchText(e));theme(meta.theme,meta.title)}
 /* ---------- look of the book ---------- */
-const VARS={p:'--p',w:'--w',ink:'--ink',g:'--g',r:'--r',t:'--t',ph:'--ph',mk:'--mk'};
-function theme(t,title){t=t||{};const s=document.documentElement.style;Object.entries(VARS).forEach(([k,v])=>{if(/^#[0-9a-f]{6}$/i.test(t[k]||''))s.setProperty(v,t[k])});
+function theme(t,title){t=t||{};const s=document.documentElement.style;NM.theme(t);
  if(t.font&&/^[\w ]+$/.test(t.font.family||'')){(t.font.files||[]).forEach(x=>{const ff=new FontFace(t.font.family,`url(/fonts/${encodeURIComponent(x.f)}) format('woff2')`,{weight:String(x.w||400),style:x.s||'normal',display:'swap'});document.fonts.add(ff)});s.setProperty('--hf',`'${t.font.family}',Spectral,Georgia,serif`)}
- const m=document.querySelector('meta[name=theme-color]');if(m&&t.p)m.content=t.p;document.title=title+': audiobook tasks'}
+ document.title=title+': audiobook tasks'}
 /* chapter motifs: each takes the numbered chapters and draws one button per chapter, filled by progress */
 const MOTIF={
  frames:ids=>`<ul class="frames">${ids.map(id=>{const p=prog(C[id]),h=p*76;return `<li><button class="pf${p>=1?' full':''}" data-go="${id}" aria-label="Chapter ${id}, ${f(C[id].title)}, ${Math.round(p*100)}% done"><svg viewBox="0 0 80 112" aria-hidden="true"><path class="pc" d="M22 20L40 3L58 20"/><rect class="po" x="6" y="18" width="68" height="92"/><rect class="pp" x="14" y="${(102-h).toFixed(1)}" width="52" height="${h.toFixed(1)}"/><rect class="pi" x="14" y="26" width="52" height="76"/><path class="pm" d="M6 18L14 26M74 18L66 26M6 110L14 102M74 110L66 102"/></svg><b>${id}</b></button></li>`}).join('')}</ul>`,

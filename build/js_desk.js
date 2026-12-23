@@ -9,7 +9,7 @@ const hasBook=(u,b)=>{const a=accOf(u,b);return !!(a&&a.open)};
 /* the same bar on every teacher page */
 function gnav(cur,right){document.body.classList.add('wide','tbar','root');
  const it=[['t','Students','t/students'],['t/lib','Library','t/text'],['t/invite','Invite','t/invite']],el=(g,c,h)=>BOOK?`<a class="${c}" href="/#${g}" ${cur==g?'aria-current="page"':''}>${h}</a>`:`<button class="${c}" data-go="${g}" ${cur==g?'aria-current="page"':''}>${h}</button>`;
- document.getElementById('top').innerHTML=`<nav class="top tnav" aria-label="Teacher"><div><span class="tbrand on">Books</span>${it.map(([g,l])=>el(g,'ti',l)).join('')}<span class="sp"></span>${right||''}<button data-go="${BOOK?'':'shelf'}">Student view</button><button data-a="out">Sign out</button></div></nav>
+ document.getElementById('top').innerHTML=`<nav class="top tnav" aria-label="Teacher"><div><span class="tbrand on">Books</span>${it.map(([g,l])=>el(g,'ti',l)).join('')}<span class="sp"></span>${right||''}${dnBtn()}<button data-go="${BOOK?'':'shelf'}">Student view</button><button data-a="out">Sign out</button></div></nav>
  <nav class="tabbar" aria-label="Teacher sections">${it.map(([g,l,i])=>el(g,'',`<svg viewBox="0 0 24 24" aria-hidden="true">${TICON[i]}</svg><span>${l}</span>`)).join('')}</nav>`}
 
 /* ---------- students: list on the left, one student on the right ---------- */

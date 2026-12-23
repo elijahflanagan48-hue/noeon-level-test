@@ -1,3 +1,7 @@
+/* ---------- day and night button ---------- */
+const dnLabel=()=>NM.mode=='night'?'Day mode':'Night mode';
+const dnBtn=()=>`<button class="nite" data-dn aria-label="${dnLabel()}" title="${dnLabel()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mo" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><g class="su"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>`;
+document.addEventListener('click',ev=>{if(!ev.target.closest('[data-dn]'))return;NM.toggle();document.querySelectorAll('[data-dn]').forEach(b=>{b.title=dnLabel();b.setAttribute('aria-label',dnLabel())})});
 /* ---------- installable app ---------- */
 let INSTALL=null;
 const STANDALONE=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
