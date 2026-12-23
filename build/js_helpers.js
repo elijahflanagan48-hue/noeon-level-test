@@ -1,7 +1,7 @@
 const L='ABCDEFGHIJKLM',AUTO=e=>!['open','talk'].includes(e.ty);
 function f(t){t=String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
  return t.replace(/__(.+?)__/g,'<u>$1</u>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^\w])_([^_]+?)_(?!\w)/g,'$1<i>$2</i>')
- .replace(/«/g,'“').replace(/»/g,'”').replace(/(^|[\s(>])"/g,'$1“').replace(/"/g,'”').replace(/(^|[\s(])'/g,'$1‘').replace(/'/g,'’').replace(/\.\.\./g,'…').replace(/\(([A-Z][A-Z ’]+)\)/g,'<span class="kw">$1</span>')}
+ .replace(/«/g,'“').replace(/»/g,'”').replace(/(^|[\s(>])"/g,'$1“').replace(/"/g,'”').replace(/(^|[\s(])'/g,'$1‘').replace(/'/g,'’').replace(/\.\.\./g,'…').replace(/\(([A-Z][A-Z, ’]+)\)/g,'<span class="kw">$1</span>')}
 const q=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const UK={armour:'armor',honour:'honor',colour:'color',behaviour:'behavior',organisers:'organizers',apologised:'apologized',neighbour:'neighbor',realised:'realized','film':'movie'};
 function norm(s){s=String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”"]/g,'').replace(/(\d),(?=\d{3})/g,'$1').replace(/\s+/g,' ').trim().replace(/[.,!?;:]+$/,'').replace(/,/g,'');
