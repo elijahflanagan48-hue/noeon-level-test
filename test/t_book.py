@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright
 import json,re,sys,os
 R='/home/claude/books/';U='http://localhost:8766';SLUG=sys.argv[1];os.makedirs('/tmp/shots',exist_ok=True)
-G=json.load(open(R+'books/gladiator/bundle.json'));O=[json.load(open(R+f'books/{b}/bundle.json')) for b in ('frankenstein','perseus')]
+G=json.load(open(R+'books/gladiator/bundle.json'));O=[json.load(open(R+f'books/{b}/bundle.json')) for b in sorted(d for d in os.listdir(R+'books') if d!='gladiator')]
 m=open(R+'test/mock.js').read()
 m=re.sub(r"const M2=.*?;\n","const OB=window.__OB__;\n",m,count=1,flags=re.S)
 def rep(a,b):
@@ -10,7 +10,7 @@ def rep(a,b):
 rep("[B.meta,M2]","[B.meta,...OB.map(b=>b.book)]")
 rep("{book:'gladiator',part:'teacher',data:B.teacher}]","{book:'gladiator',part:'teacher',data:B.teacher},...OB.flatMap(b=>[{book:b.book.slug,part:'main',data:b.main},{book:b.book.slug,part:'teacher',data:b.teacher}])]")
 rep("reader_texts:()=>B.texts.map(t=>({book:'gladiator',ch:t.n,data:t}))","reader_texts:()=>[...B.texts.map(t=>({book:'gladiator',ch:t.n,data:t})),...OB.flatMap(b=>b.texts)]")
-rep("reader_access:[]","reader_access:['gladiator','frankenstein','perseus'].map(b=>({book:b,student_id:'s0',open:true,opens_at:'2026-01-01T00:00:00Z',texts:[1,2]}))")
+rep("reader_access:[]","reader_access:['gladiator','frankenstein','perseus','jane-eyre'].map(b=>({book:b,student_id:'s0',open:true,opens_at:'2026-01-01T00:00:00Z',texts:[1,2]}))")
 DEEP=r'''()=>{let n=0,alts=0,r=[];for(const e of Object.values(E)){if(!AUTO(e))continue;
       const fs=fields(e);n+=fs.length;
       fs.forEach(x=>{const it=e.items[x.i];const g=it.s&&it.s[+x.k.split('.')[1]];
@@ -32,7 +32,7 @@ with sync_playwright() as p:
     def page(w,**k):
         c=b.new_context(service_workers='block',**k);c.set_default_timeout(8000);c.add_init_script(init(w));g=c.new_page();g.on('pageerror',lambda e:er.append(str(e)[:300]));g.on('console',lambda x:x.type=='error' and 'accounts' not in x.text and er.append(x.text[:200]));return g
     g=page('s0',viewport={'width':1100,'height':900})
-    for s in ('gladiator','frankenstein',SLUG):
+    for s in ['gladiator']+[b['book']['slug'] for b in O if b['book']['slug']!=SLUG]+[SLUG]:
         g.goto(U+'/'+s);g.wait_for_selector('.list');print(s,g.evaluate("[AUTOS.length,EXLIST.length,B.theme.motif]"))
     r=g.evaluate("""()=>{let n=0,bad=[],wr=0;EXLIST.filter(AUTO).forEach(e=>{const s=st(e.id);fields(e).forEach(x=>{const it=e.items[x.i],g=it.s&&it.s[+x.k.split('.')[1]];const c=g&&g.a?g.a:['swap','fix'].includes(e.ty)?it.a:null;
       if(c){c.forEach(v=>{n++;if(!x.ok(v))bad.push(e.id+' '+v)});if(x.ok('zzz'))wr++;s.v[x.k]=c[0]}else{let ks=[];for(let k=0;k<14;k++)if(x.ok(''+k))ks.push(''+k);n++;if(ks.length!=1)bad.push(e.id+' '+x.k+' '+ks);s.v[x.k]=ks[0]}})});return [n,bad,wr]}""");print('answers checked, problems, wrong accepted:',r)
