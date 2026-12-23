@@ -236,6 +236,15 @@ button,label,select,input,a,[role=button]{-webkit-tap-highlight-color:transparen
 @media(max-width:380px){h1{font-size:31px} .tabbar button{font-size:11px}}
 /* star tasks */
 .star{width:.78em;height:.78em;margin-left:.4em;vertical-align:-.04em;fill:var(--w);stroke:var(--p);stroke-width:1.1;stroke-linejoin:round} .starp{margin:-6px 0 18px;color:var(--g);font-size:16px} .cell.sx{border-radius:15px}
+/* lyres: strings that begin to sound one after another (Orpheus) */
+.lyres{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 18px;margin:0 0 34px;padding:0;list-style:none}
+.lr{position:relative;display:block;width:100%;max-width:112px;margin:0 auto;background:none;border:0;padding:0} .lr svg{display:block;width:100%;overflow:visible}
+.lr path{fill:none;stroke:var(--p);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round} .lr .lb{fill:var(--bg)} .lr.full .lb{fill:var(--wf)} .lr .lc{stroke-width:4} .lr .ls{stroke-width:.8} .lr .ls.on{stroke-width:2.6}
+.lr b{position:absolute;left:0;right:0;top:67%;bottom:4%;display:flex;align-items:center;justify-content:center;font:400 clamp(18px,3.6vw,29px)/1 var(--hf);color:var(--p)}
+@keyframes lrs{0%,100%{transform:none}25%{transform:translateX(1.3px)}75%{transform:translateX(-1.3px)}}
+.lr:hover .ls.on{animation:lrs .12s linear 5}
+@media(prefers-reduced-motion:reduce){.lr:hover .ls.on{animation:none}}
+@media(max-width:520px){.lyres{gap:14px 10px}}
 /* frames: canvases that fill with paint (Dorian Gray) */
 .frames{display:grid;grid-template-columns:repeat(5,1fr);gap:20px 18px;margin:0 0 34px;padding:0;list-style:none}
 .pf{position:relative;display:block;width:100%;max-width:104px;margin:0 auto;background:none;border:0;padding:0} .pf svg{display:block;width:100%;overflow:visible;transform-origin:50% 3%;transition:transform .4s ease-in-out}
