@@ -358,6 +358,18 @@ body.root main{max-width:1280px;padding-top:0} body.root .top div{max-width:1280
  .lact .btn.q{margin-left:0} .ctabs{overflow-x:auto;white-space:nowrap;gap:20px;scrollbar-width:none} .chips.stick{top:50px;margin:0 -16px;padding:8px 16px} .top .lng{display:none} .top .sht{display:inline;font-size:18px} .smap div{grid-template-columns:1fr 1fr} .smap b{font-size:16px} .smap [data-j]{padding:8px 10px} .smap span{font-size:14.5px}}
 @media print{.side,.lact,.chips{display:none!important}.desk{display:block}}
 @media print{.who,.ctabs,.mw,.wpop{display:none!important}}
+/* ===== tablets: 701 to 1000 px, and any screen used with a finger ===== */
+body.root main>h1:first-child{padding-top:26px}
+@media(min-width:701px) and (max-width:1000px){.tnav .whos{font-size:0;gap:0} .tnav .whos select{font-size:16px;max-width:11em} body.root .top div{column-gap:12px} .tnav .tbrand.on{margin-right:4px}
+ .chh,.chr{grid-template-columns:minmax(0,1fr) 62px 58px 122px;gap:4px 10px} .chh{align-items:end} .ct{gap:8px;font-size:15px}
+ .lact{gap:10px 14px} .lact .btn{padding-left:13px;padding-right:13px} .lact .tsw{gap:8px;font-size:16px}
+ .top .secs{gap:4px 14px}}
+@media(max-width:1000px){.top .secs,.chips.stick{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)} .top .secs::after,.chips.stick::after{content:'';flex:none;width:14px}}
+@media(min-width:701px){.pane .back{display:none!important}}
+@media(pointer:coarse){.sl button{min-height:44px} .les .sl button{align-items:center} button.link,a.link{min-height:44px;display:inline-flex;align-items:center} .tv .link,td .link,p .link{min-height:32px} .tvh{min-height:36px} input.gap{min-height:36px} .side .sback{margin-bottom:0}}
+/* books of a student: buttons that wrap; one line to swipe on a phone */
+.ctabs.bks{flex-wrap:wrap;gap:8px;border:0;margin:14px 0 14px} .ctabs.bks button{position:relative;flex:none;white-space:nowrap;border:1px solid var(--p);border-radius:22px;margin:0;padding:6px 14px;color:var(--p);background:var(--bg)} .ctabs.bks .cl{border-color:var(--r);color:var(--g);font-weight:400} .ctabs.bks button:hover{border-color:var(--p)} .ctabs.bks .tick{margin:0 5px 0 0;stroke:var(--p)} .ctabs.bks [aria-current]{background:var(--p);border-color:var(--p);color:var(--on);font-weight:600} .ctabs.bks [aria-current] .tick{stroke:var(--on)}
+@media(max-width:700px){.ctabs.bks{flex-wrap:nowrap;margin:12px -16px 12px;padding:0 16px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}}
 /* day and night */
 body{transition:background-color .2s}
 .nite{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0!important;border:0;background:none;color:var(--p);border-radius:50%} .nite:hover{background:var(--t)}
@@ -814,7 +826,7 @@ async function rRender(id){const p=id.split('/');gnav('t');if(!LINKS)app.innerHT
  try{await loadLinks();if(decodeURIComponent(location.hash.slice(1)||'t')!==id)return;
   if(p[1]=='lib'){sec='t/lib';h=rLib()}else if(p[1]=='invite'){sec='t/invite';h=tInvite()}else h=await rStudentsPage(p[1]=='s'?p[2]:'',p[3])}
  catch(e){app.innerHTML=`<p class="err">${q(nice(e))}</p><p><button class="btn" data-a="trefresh">Try again</button></p>`;return}
- if(decodeURIComponent(location.hash.slice(1)||'t')!==id)return;gnav(sec);const y=(document.querySelector('.stl .sl')||{}).scrollTop||0;app.innerHTML=h;filterSt();const l=document.querySelector('.stl .sl');if(l)l.scrollTop=y}
+ if(decodeURIComponent(location.hash.slice(1)||'t')!==id)return;gnav(sec);const y=(document.querySelector('.stl .sl')||{}).scrollTop||0;app.innerHTML=h;filterSt();const l=document.querySelector('.stl .sl');if(l)l.scrollTop=y;const k=document.querySelector('.bks [aria-current]');if(k)k.parentNode.scrollLeft=k.offsetLeft-k.parentNode.offsetLeft-16}
 
 /* ---------- inside a book: who can read a text ---------- */
 let WHO=false;document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.who'))WHO=e.target.open},true);
@@ -850,7 +862,7 @@ async function rPane(u,slug){const s=link_(u);if(!s)return '<p>This student is n
  const a=accOf(u,b.slug),on=hasBook(u,b.slug),X=chStat(b,rows),tx=a?a.texts:[],mine=rows.some(r=>r.book==b.slug);let d=0,t=0,fa=0,fb=0,lc=null;
  b.chapters.forEach(c=>{const x=X[c.id];d+=x.d;t+=c.auto;fa+=x.a;fb+=x.b;if(x.t&&(!lc||x.t>X[lc.id].t))lc=c});
  const ft=b.chapters.find(c=>c.id=='FT'),fd=ft&&X.FT.d>=ft.auto;
- return `<h1>${q(s.name)}</h1><nav class="ctabs" aria-label="Books">${SHELF.map(x=>`<button data-go="t/s/${u}/${x.slug}" ${x==b?'aria-current="page"':''}>${f(x.title)}${hasBook(u,x.slug)?'':' <span class="muted">(closed)</span>'}</button>`).join('')}</nav>
+ return `<h1>${q(s.name)}</h1><nav class="ctabs bks" aria-label="Books">${SHELF.map(x=>`<button data-go="t/s/${u}/${x.slug}" ${x==b?'aria-current="page"':''} ${hasBook(u,x.slug)?'':'class="cl"'}>${hasBook(u,x.slug)?TICK:''}${f(x.title)}${hasBook(u,x.slug)?'<span class="sr"> (open)</span>':'<span class="sr"> (closed)</span>'}</button>`).join('')}</nav>
  <ul class="acl one">${accRow(u,b.slug,accHead(b.title,s,a),`Open ${b.title} for ${s.name}`)}</ul>
  ${on||mine?`<div class="stline"><span>${mine?`<b>${d} of ${t}</b> tasks checked${fb?`, <b>${pct(fa,fb)}%</b> right on the first try`:''}${fd?`, final test: <b>${X.FT.s}</b> points`:''}. Last active ${when(s.last&&s.last.updated_at)}.`:'Not started yet.'}</span><a class="btn" href="/${b.slug}#l/${lc?lc.id:b.chapters[0].id}/${u}">${lc?`Continue: ${chShort(lc)}`:'Start with Chapter 1'}</a></div>
  <div class="chl" role="table" aria-label="Chapters"><div class="chh" role="row"><span role="columnheader">Chapter</span><span role="columnheader">Checked</span><span role="columnheader">First try</span><span role="columnheader">Text for the student</span></div>${b.chapters.map(c=>{const x=X[c.id],o=tx.includes(+c.id);
