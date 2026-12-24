@@ -27,34 +27,65 @@ async function lookup(w){const k=fold(w);if(TRC[k])return TRC[k];
  opts=[...new Set(opts.map(x=>String(x).trim()).filter(x=>/[а-яё]/i.test(x)))].slice(0,8);
  let own='';try{const {data}=await sb.from('tr_memory').select('ru').eq('lang','en').in('en_key',[...new Set([fold(base),k])]).limit(1);if(data&&data[0])own=data[0].ru}catch(e){}
  if(own)opts=[own,...opts.filter(x=>x.toLowerCase()!=own.toLowerCase())].slice(0,8);
- const r={base,opts};if(opts.length)TRC[k]=r;return r}
+ const r={base,opts,net:!!j};if(opts.length)TRC[k]=r;return r}
 
 /* ---------- the panel under the text ---------- */
-let WP=null;
-function wpop(){let p=document.getElementById('wpop');if(!p){p=document.createElement('div');p.id='wpop';p.className='tvpop wpop';p.setAttribute('role','dialog');p.setAttribute('aria-label','Word');document.body.appendChild(p)}return p}
-function wclose(){WP=null;const p=document.getElementById('wpop');if(p)p.remove();document.querySelectorAll('.wsel').forEach(x=>x.classList.remove('wsel'))}
+let WP=null,DICT=false;
+function wpop(){let p=document.getElementById('wpop');if(!p){p=document.createElement('div');p.id='wpop';p.className='tvpop wpop';p.setAttribute('role','dialog');p.setAttribute('aria-label','Word');p.innerHTML='<div class="wf"></div><div class="wb"></div>';document.body.appendChild(p)}return p}
+function wclose(){WP=null;DICT=false;document.body.classList.remove('dict');document.querySelectorAll('[data-w-dict]').forEach(b=>b.setAttribute('aria-expanded','false'));const p=document.getElementById('wpop');if(p)p.remove();document.querySelectorAll('.wsel').forEach(x=>x.classList.remove('wsel'))}
 const addBtn=(en,cls)=>LISTED.has(fold(en))?`<span class="inw ${cls||''}">In your words</span>`:`<button class="btn sm ${cls||''}" data-w-add>Add to my words</button>`;
-function wdraw(){if(!WP)return;const w=WP,p=wpop();
+function wdraw(){if(!WP)return;const w=WP,p=wpop().querySelector('.wb');
  p.innerHTML=`<b class="wpt">${q(w.en)}</b>${w.from&&fold(w.from)!=fold(w.en)?` <span class="muted">(${q(w.from)})</span>`:''}${w.m?`<span class="tvm">${q(w.m)}</span>`:''}
- ${w.busy?'<span class="muted" style="display:block">Translating…</span>':w.opts.length>1?`<div class="wopts" lang="ru" role="group" aria-label="Choose a translation">${w.opts.map((o,i)=>`<button data-w-opt="${i}" aria-pressed="${w.sel.has(i)}">${q(o)}</button>`).join('')}</div>`:w.opts.length?`<span class="tvr" lang="ru">${q(w.opts[0])}</span>`:'<span class="muted" style="display:block">No translation found. Check your connection and tap the word again.</span>'}
- <div class="wact">${w.busy||!w.opts.length?'':addBtn(w.en)}<span class="small" role="status">${w.msg||''}</span></div><button class="cl" data-w-close aria-label="Close">✕</button>`}
-function sentence(el){const par=el.closest('p');if(!par)return '';const r=document.createRange();r.setStart(par,0);r.setEnd(el,0);const at=r.toString().length,t=par.textContent;
- let a=0,b=t.length;const re=/[.!?…]+[”’"']?\s+(?=[“‘"'A-Z])/g;let m;while((m=re.exec(t))){const e=m.index+m[0].length;if(/\b(Mr|Mrs|Ms|Dr|St|A\.D|B\.C)\.\s*$/.test(t.slice(0,e)))continue;if(e<=at)a=e;else{b=m.index+m[0].trimEnd().length;break}}
- return t.slice(a,b).trim()}
+ ${w.busy?`<span class="muted" style="display:block">${w.hide?'One moment…':'Translating…'}</span>`:w.hide&&w.opts.length?'':w.opts.length>1?`<div class="wopts" lang="ru" role="group" aria-label="Choose a translation">${w.opts.map((o,i)=>`<button data-w-opt="${i}" aria-pressed="${w.sel.has(i)}">${q(o)}</button>`).join('')}</div>`:w.opts.length?`<span class="tvr" lang="ru">${q(w.opts[0])}</span>`:`<span class="muted" style="display:block">No translation found. ${w.net?'Check the spelling.':'Check your connection and try again.'}</span>`}
+ <div class="wact">${w.busy||!w.opts.length?'':addBtn(w.en)+(w.hide?'<button class="btn q sm" data-w-show>Show translation</button>':'')}<span class="small" role="status">${w.msg||''}</span></div>${DICT?'':'<button class="cl" data-w-close aria-label="Close">✕</button>'}`}
+/* the sentence around a word; in a task the answer fields become "…" and the controls are left out */
+function sentence(el){const x=el.closest('.ex');if(x&&E[x.dataset.e]&&E[x.dataset.e].ty=='fix'&&!el.closest('.ins,.fb'))return '';
+ const par=x||el.closest('.gbox,.intro')?el.closest('label,.fb,p,li'):el.closest('p');if(!par||el.closest('.bank,h3,.match ul'))return '';
+ const text=(end)=>{const r=document.createRange();r.selectNodeContents(par);if(end)r.setEnd(end,0);const d=document.createElement('div');d.appendChild(r.cloneContents());
+  d.querySelectorAll('.mc,select,textarea,details,button,.act,.kw,b.lt'+(par.matches('.fb')?',b':',.fb')).forEach(n=>n.remove());d.querySelectorAll('input.gap,.seg').forEach(n=>n.replaceWith(' … '));d.querySelectorAll('br').forEach(n=>n.replaceWith(' '));return d.textContent};
+ const at=text(el).length,t=text();
+ let a=0,b=t.length;const re=/[.!?…]+[”’"']?\s+(?=[“‘"'A-Z])/g;let m;while((m=re.exec(t))){const e=m.index+m[0].length;if(m[0][0]=='…'&&x||/\b(Mr|Mrs|Ms|Dr|St|A\.D|B\.C)\.\s*$/.test(t.slice(0,e)))continue;if(e<=at)a=e;else{b=m.index+m[0].trimEnd().length;break}}
+ const o=t.slice(a,b).replace(/\s+/g,' ').replace(/ ([.,!?;:])/g,'$1').trim().replace(/([.!?][”’]?) …$/,'$1');return x&&o.split(' ').length<4?'':o}
+/* the key words of the open chapter have their own translation in the book */
+const bare=x=>fold(x).replace(/^(a|an|the|to) /,'');
+function bookWord(...w){const id=decodeURIComponent(location.hash.slice(1)).split('/')[0];return C[id]?chWords(id).find(k=>k[2]&&w.some(x=>bare(x)==bare(k[0]))):null}
+async function wfind(w,from,ex){/* tasks: the translation only on request */const hide=!document.querySelector('.stx');if(w.length>1&&w==w.toUpperCase())w=w.toLowerCase();const me=WP={en:w,from,hide,opts:[],sel:new Set([0]),ex,busy:true};wdraw();
+ const r=await lookup(w);if(WP!==me)return;const k=bookWord(w,r.base);me.busy=false;me.net=r.net!==false;me.en=k?k[0]:r.base;me.opts=k?[k[2],...r.opts.filter(o=>!k[2].toLowerCase().split(/,\s*/).includes(o.toLowerCase()))].slice(0,8):r.opts;wdraw()}
 async function wtap(el){document.querySelectorAll('.wsel').forEach(x=>x.classList.remove('wsel'));el.classList.add('wsel');const ex=sentence(el);
  if(el.dataset.st!=null){const x=TXT[el.closest('[data-text]').dataset.text].terms[+el.dataset.st];WP={en:x.t,from:el.textContent,m:x.m,opts:x.ru?[x.ru]:[],sel:new Set([0]),ex};wdraw();return}
- const w=el.textContent.replace(/[’‘]/g,"'").replace(/'s$/i,''),me=WP={en:w,from:el.textContent.replace(/[’‘]/g,"'"),opts:[],sel:new Set([0]),ex,busy:true};wdraw();
- const r=await lookup(w);if(WP!==me)return;me.busy=false;me.en=r.base;me.opts=r.opts;wdraw()}
+ return wfind(el.textContent.replace(/[’‘]/g,"'").replace(/'s$/i,''),el.textContent.replace(/[’‘]/g,"'"),ex)}
+
+/* ---------- words in the tasks ---------- */
+const testOpen=id=>id=='FT'&&!ftDone();
+/* every English word in the tasks becomes a word that can be tapped (not in an unfinished final test) */
+function wrapWords(root){if(testOpen(decodeURIComponent(location.hash.slice(1))))return;const L_=[],SK='.act,select,textarea,summary,h3>span,.score,.match ul b,.w,svg,.sr,.mw,h2,h4,.smap,.listen,.whint';
+ (root.matches('.ex')?[root]:root.querySelectorAll('.ex,.gbox,.intro')).forEach(z=>{const tf=z.matches('.ex')&&E[z.dataset.e].ty=='tfn',t=document.createTreeWalker(z,NodeFilter.SHOW_TEXT);
+  while(t.nextNode()){const n=t.currentNode,p=n.parentElement;if(/[A-Za-z]{2}|\b[aI]\b/.test(n.data)&&!p.closest(SK)&&!(tf&&p.closest('.seg')))L_.push(n)}});
+ L_.forEach(n=>{const d=document.createElement('span');d.innerHTML=words_(n.data).replace(/<(\/?)span/g,'<$1x-w');/* its own tag: the styles of span in headings and answers must not touch it */n.replaceWith(...d.childNodes)})}
+/* the dictionary panel: write a word you hear, or tap a word anywhere, also inside an answer */
+const dictBtn=()=>'<button class="dbtn" data-w-dict aria-expanded="false" aria-label="Add a word to NOEON Words" title="Add a word to NOEON Words">+&nbsp;Word</button>';
+const WHINT=id=>testOpen(id)?'':'<p class="small whint">A new word? Tap it in any task and add it to NOEON Words. The translation stays hidden until you ask for it. For a word you hear, or a word inside an answer, press <b>+&nbsp;Word</b> at the top of the page.</p>';
+function dopen(){wclose();DICT=true;document.body.classList.add('dict');document.querySelectorAll('[data-w-dict]').forEach(b=>b.setAttribute('aria-expanded','true'));
+ const p=wpop();p.querySelector('.wf').innerHTML='<label for="wq">Add a word to NOEON Words</label><div><input id="wq" lang="en" maxlength="60" placeholder="Write a word you hear" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="btn sm" data-w-find>Find</button></div><p class="small">Or tap any word on the page. While this panel is open, a tap on a word in an answer opens the word and does not choose the answer.</p><button class="cl" data-w-close aria-label="Close">✕</button>';
+ if(matchMedia('(hover:hover)').matches)p.querySelector('#wq').focus()}
+function dfind(){const i=document.getElementById('wq');if(!i)return;const w=i.value.replace(/[’‘]/g,"'").replace(/\s+/g,' ').replace(/^[^A-Za-zÀ-ÿ]+|[^A-Za-zÀ-ÿ]+$/g,'');
+ if(!w){WP=null;wpop().querySelector('.wb').innerHTML=i.value.trim()?'<span class="muted" role="status">Write the word in English.</span>':'';i.focus();return}
+ document.querySelectorAll('.wsel').forEach(x=>x.classList.remove('wsel'));wfind(w,w,'')}
+document.addEventListener('click',ev=>{if(!DICT)return;const w=ev.target.closest('.ex .w');if(w&&w.closest('label,button')){ev.preventDefault();ev.stopPropagation();wtap(w)}},true);
+document.addEventListener('keydown',ev=>{if(ev.key=='Enter'&&ev.target.id=='wq'){ev.preventDefault();dfind()}});
 document.addEventListener('click',async ev=>{const t=ev.target;
- const sw=t.closest('.stx .w,.stx mark');if(sw){wtap(sw);return}
+ const sw=t.closest('.stx .w,.stx mark,.ex .w,.gbox .w,.intro .w');if(sw&&!sw.closest('label,button')){if(!String(getSelection()).trim())wtap(sw);return}
+ if(t.closest('[data-w-dict]')){DICT?wclose():dopen();return}
+ if(t.closest('[data-w-find]')){dfind();return}
+ if(t.closest('[data-w-show]')){if(WP){WP.hide=false;wdraw()}return}
  if(t.closest('[data-w-close]')){wclose();return}
  const o=t.closest('[data-w-opt]');if(o&&WP){const i=+o.dataset.wOpt;if(WP.sel.has(i)){if(WP.sel.size>1)WP.sel.delete(i)}else WP.sel.add(i);wdraw();const n=document.querySelector(`[data-w-opt="${i}"]`);if(n)n.focus();return}
  const a=t.closest('[data-w-add]');if(a&&WP&&a.closest('#wpop')){const me=WP;a.disabled=true;
   try{const r=await addWord(me.en,[...me.sel].sort((x,y)=>x-y).map(i=>me.opts[i]).join(', '),me.ex);me.msg=r=='have'?'This word was already in NOEON Words.':`Added to NOEON Words, list “${q(B.title)}”.`}catch(e){me.msg=q(nice(e))}if(WP===me)wdraw();refreshWords();return}
  const l=t.closest('[data-w-list]');if(l){const [ch,i]=l.dataset.wList.split('|'),w=chWords(ch)[+i],note=l.closest('li').querySelector('.wst');l.disabled=true;note.textContent='';
   try{const r=await addWord(w[0],w[2],'');refreshWords();if(r=='have'){const n=document.querySelector(`[data-wrow="${ch}|${i}"] .wst`);if(n)n.textContent='It was already in NOEON Words.'}}catch(e){l.disabled=false;note.textContent=nice(e)}return}
- if(WP&&!t.closest('#wpop,#player'))wclose()});
-document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&WP)return wclose();const m=ev.target.closest&&ev.target.closest('.stx mark');if(m&&(ev.key=='Enter'||ev.key==' ')){ev.preventDefault();wtap(m)}});
+ if(WP&&!DICT&&!t.closest('#wpop,#player'))wclose()});
+document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&(WP||DICT))return wclose();const m=ev.target.closest&&ev.target.closest('.stx mark');if(m&&(ev.key=='Enter'||ev.key==' ')){ev.preventDefault();wtap(m)}});
 
 /* ---------- words of the chapter: added one by one ---------- */
 const chWords=id=>[...(C[id].kw||[]),...(C[id].words||[])];
