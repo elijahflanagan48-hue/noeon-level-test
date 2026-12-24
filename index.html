@@ -370,6 +370,13 @@ body.root main>h1:first-child{padding-top:26px}
 /* books of a student: buttons that wrap; one line to swipe on a phone */
 .ctabs.bks{flex-wrap:wrap;gap:8px;border:0;margin:14px 0 14px} .ctabs.bks button{position:relative;flex:none;white-space:nowrap;border:1px solid var(--p);border-radius:22px;margin:0;padding:6px 14px;color:var(--p);background:var(--bg)} .ctabs.bks .cl{border-color:var(--r);color:var(--g);font-weight:400} .ctabs.bks button:hover{border-color:var(--p)} .ctabs.bks .tick{margin:0 5px 0 0;stroke:var(--p)} .ctabs.bks [aria-current]{background:var(--p);border-color:var(--p);color:var(--on);font-weight:600} .ctabs.bks [aria-current] .tick{stroke:var(--on)}
 @media(max-width:700px){.ctabs.bks{flex-wrap:nowrap;margin:12px -16px 12px;padding:0 16px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}}
+/* words in the tasks and the dictionary panel */
+.top .secs{gap:4px 13px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)} .top .secs::after{content:'';flex:none;width:8px} .top .secs button{font-size:16px}
+@media(min-width:1001px){.top div:has(.secs){max-width:980px}}
+.ex .w,.gbox .w,.intro .w{border-radius:3px;cursor:pointer} .ex label .w,.ex button .w{cursor:inherit} .ex .w:hover,.gbox .w:hover,.intro .w:hover{background:var(--t);box-shadow:0 0 0 1px var(--r)} .ex label .w:hover,.ex button .w:hover{background:none;box-shadow:none} body.dict .ex label .w,body.dict .ex button .w{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px} .ex .w.wsel,.gbox .w.wsel,.intro .w.wsel{background:var(--p)!important;color:var(--on)!important}
+.top .dbtn{flex:none;border:1px solid var(--p);border-radius:18px;padding:5px 13px;color:var(--p);font-weight:600;font-size:15px;min-height:36px} .top .dbtn[aria-expanded=true]{background:var(--p);color:var(--on)} .top .secs+.dbtn,.top .home+.dbtn{margin-left:auto} .top .dbtn+.nite{margin-left:0}
+.whint{margin:-8px 0 26px} .wf:empty{display:none} .wf{margin-bottom:4px} .wf label{display:block;font-weight:600;margin:0 34px 6px 0} .wf>div{display:flex;gap:8px} .wf input{flex:1;min-width:0;border:1px solid var(--g);border-radius:6px;padding:8px 11px;font-size:16px;min-height:42px;background:var(--bg);color:var(--ink)} .wf .small{margin:7px 0 6px}
+@media print{.dbtn,.whint{display:none!important}}
 /* day and night */
 body{transition:background-color .2s}
 .nite{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0!important;border:0;background:none;color:var(--p);border-radius:50%} .nite:hover{background:var(--t)}
@@ -731,34 +738,65 @@ async function lookup(w){const k=fold(w);if(TRC[k])return TRC[k];
  opts=[...new Set(opts.map(x=>String(x).trim()).filter(x=>/[а-яё]/i.test(x)))].slice(0,8);
  let own='';try{const {data}=await sb.from('tr_memory').select('ru').eq('lang','en').in('en_key',[...new Set([fold(base),k])]).limit(1);if(data&&data[0])own=data[0].ru}catch(e){}
  if(own)opts=[own,...opts.filter(x=>x.toLowerCase()!=own.toLowerCase())].slice(0,8);
- const r={base,opts};if(opts.length)TRC[k]=r;return r}
+ const r={base,opts,net:!!j};if(opts.length)TRC[k]=r;return r}
 
 /* ---------- the panel under the text ---------- */
-let WP=null;
-function wpop(){let p=document.getElementById('wpop');if(!p){p=document.createElement('div');p.id='wpop';p.className='tvpop wpop';p.setAttribute('role','dialog');p.setAttribute('aria-label','Word');document.body.appendChild(p)}return p}
-function wclose(){WP=null;const p=document.getElementById('wpop');if(p)p.remove();document.querySelectorAll('.wsel').forEach(x=>x.classList.remove('wsel'))}
+let WP=null,DICT=false;
+function wpop(){let p=document.getElementById('wpop');if(!p){p=document.createElement('div');p.id='wpop';p.className='tvpop wpop';p.setAttribute('role','dialog');p.setAttribute('aria-label','Word');p.innerHTML='<div class="wf"></div><div class="wb"></div>';document.body.appendChild(p)}return p}
+function wclose(){WP=null;DICT=false;document.body.classList.remove('dict');document.querySelectorAll('[data-w-dict]').forEach(b=>b.setAttribute('aria-expanded','false'));const p=document.getElementById('wpop');if(p)p.remove();document.querySelectorAll('.wsel').forEach(x=>x.classList.remove('wsel'))}
 const addBtn=(en,cls)=>LISTED.has(fold(en))?`<span class="inw ${cls||''}">In your words</span>`:`<button class="btn sm ${cls||''}" data-w-add>Add to my words</button>`;
-function wdraw(){if(!WP)return;const w=WP,p=wpop();
+function wdraw(){if(!WP)return;const w=WP,p=wpop().querySelector('.wb');
  p.innerHTML=`<b class="wpt">${q(w.en)}</b>${w.from&&fold(w.from)!=fold(w.en)?` <span class="muted">(${q(w.from)})</span>`:''}${w.m?`<span class="tvm">${q(w.m)}</span>`:''}
- ${w.busy?'<span class="muted" style="display:block">Translating…</span>':w.opts.length>1?`<div class="wopts" lang="ru" role="group" aria-label="Choose a translation">${w.opts.map((o,i)=>`<button data-w-opt="${i}" aria-pressed="${w.sel.has(i)}">${q(o)}</button>`).join('')}</div>`:w.opts.length?`<span class="tvr" lang="ru">${q(w.opts[0])}</span>`:'<span class="muted" style="display:block">No translation found. Check your connection and tap the word again.</span>'}
- <div class="wact">${w.busy||!w.opts.length?'':addBtn(w.en)}<span class="small" role="status">${w.msg||''}</span></div><button class="cl" data-w-close aria-label="Close">✕</button>`}
-function sentence(el){const par=el.closest('p');if(!par)return '';const r=document.createRange();r.setStart(par,0);r.setEnd(el,0);const at=r.toString().length,t=par.textContent;
- let a=0,b=t.length;const re=/[.!?…]+[”’"']?\s+(?=[“‘"'A-Z])/g;let m;while((m=re.exec(t))){const e=m.index+m[0].length;if(/\b(Mr|Mrs|Ms|Dr|St|A\.D|B\.C)\.\s*$/.test(t.slice(0,e)))continue;if(e<=at)a=e;else{b=m.index+m[0].trimEnd().length;break}}
- return t.slice(a,b).trim()}
+ ${w.busy?`<span class="muted" style="display:block">${w.hide?'One moment…':'Translating…'}</span>`:w.hide&&w.opts.length?'':w.opts.length>1?`<div class="wopts" lang="ru" role="group" aria-label="Choose a translation">${w.opts.map((o,i)=>`<button data-w-opt="${i}" aria-pressed="${w.sel.has(i)}">${q(o)}</button>`).join('')}</div>`:w.opts.length?`<span class="tvr" lang="ru">${q(w.opts[0])}</span>`:`<span class="muted" style="display:block">No translation found. ${w.net?'Check the spelling.':'Check your connection and try again.'}</span>`}
+ <div class="wact">${w.busy||!w.opts.length?'':addBtn(w.en)+(w.hide?'<button class="btn q sm" data-w-show>Show translation</button>':'')}<span class="small" role="status">${w.msg||''}</span></div>${DICT?'':'<button class="cl" data-w-close aria-label="Close">✕</button>'}`}
+/* the sentence around a word; in a task the answer fields become "…" and the controls are left out */
+function sentence(el){const x=el.closest('.ex');if(x&&E[x.dataset.e]&&E[x.dataset.e].ty=='fix'&&!el.closest('.ins,.fb'))return '';
+ const par=x||el.closest('.gbox,.intro')?el.closest('label,.fb,p,li'):el.closest('p');if(!par||el.closest('.bank,h3,.match ul'))return '';
+ const text=(end)=>{const r=document.createRange();r.selectNodeContents(par);if(end)r.setEnd(end,0);const d=document.createElement('div');d.appendChild(r.cloneContents());
+  d.querySelectorAll('.mc,select,textarea,details,button,.act,.kw,b.lt'+(par.matches('.fb')?',b':',.fb')).forEach(n=>n.remove());d.querySelectorAll('input.gap,.seg').forEach(n=>n.replaceWith(' … '));d.querySelectorAll('br').forEach(n=>n.replaceWith(' '));return d.textContent};
+ const at=text(el).length,t=text();
+ let a=0,b=t.length;const re=/[.!?…]+[”’"']?\s+(?=[“‘"'A-Z])/g;let m;while((m=re.exec(t))){const e=m.index+m[0].length;if(m[0][0]=='…'&&x||/\b(Mr|Mrs|Ms|Dr|St|A\.D|B\.C)\.\s*$/.test(t.slice(0,e)))continue;if(e<=at)a=e;else{b=m.index+m[0].trimEnd().length;break}}
+ const o=t.slice(a,b).replace(/\s+/g,' ').replace(/ ([.,!?;:])/g,'$1').trim().replace(/([.!?][”’]?) …$/,'$1');return x&&o.split(' ').length<4?'':o}
+/* the key words of the open chapter have their own translation in the book */
+const bare=x=>fold(x).replace(/^(a|an|the|to) /,'');
+function bookWord(...w){const id=decodeURIComponent(location.hash.slice(1)).split('/')[0];return C[id]?chWords(id).find(k=>k[2]&&w.some(x=>bare(x)==bare(k[0]))):null}
+async function wfind(w,from,ex){/* tasks: the translation only on request */const hide=!document.querySelector('.stx');if(w.length>1&&w==w.toUpperCase())w=w.toLowerCase();const me=WP={en:w,from,hide,opts:[],sel:new Set([0]),ex,busy:true};wdraw();
+ const r=await lookup(w);if(WP!==me)return;const k=bookWord(w,r.base);me.busy=false;me.net=r.net!==false;me.en=k?k[0]:r.base;me.opts=k?[k[2],...r.opts.filter(o=>!k[2].toLowerCase().split(/,\s*/).includes(o.toLowerCase()))].slice(0,8):r.opts;wdraw()}
 async function wtap(el){document.querySelectorAll('.wsel').forEach(x=>x.classList.remove('wsel'));el.classList.add('wsel');const ex=sentence(el);
  if(el.dataset.st!=null){const x=TXT[el.closest('[data-text]').dataset.text].terms[+el.dataset.st];WP={en:x.t,from:el.textContent,m:x.m,opts:x.ru?[x.ru]:[],sel:new Set([0]),ex};wdraw();return}
- const w=el.textContent.replace(/[’‘]/g,"'").replace(/'s$/i,''),me=WP={en:w,from:el.textContent.replace(/[’‘]/g,"'"),opts:[],sel:new Set([0]),ex,busy:true};wdraw();
- const r=await lookup(w);if(WP!==me)return;me.busy=false;me.en=r.base;me.opts=r.opts;wdraw()}
+ return wfind(el.textContent.replace(/[’‘]/g,"'").replace(/'s$/i,''),el.textContent.replace(/[’‘]/g,"'"),ex)}
+
+/* ---------- words in the tasks ---------- */
+const testOpen=id=>id=='FT'&&!ftDone();
+/* every English word in the tasks becomes a word that can be tapped (not in an unfinished final test) */
+function wrapWords(root){if(testOpen(decodeURIComponent(location.hash.slice(1))))return;const L_=[],SK='.act,select,textarea,summary,h3>span,.score,.match ul b,.w,svg,.sr,.mw,h2,h4,.smap,.listen,.whint';
+ (root.matches('.ex')?[root]:root.querySelectorAll('.ex,.gbox,.intro')).forEach(z=>{const tf=z.matches('.ex')&&E[z.dataset.e].ty=='tfn',t=document.createTreeWalker(z,NodeFilter.SHOW_TEXT);
+  while(t.nextNode()){const n=t.currentNode,p=n.parentElement;if(/[A-Za-z]{2}|\b[aI]\b/.test(n.data)&&!p.closest(SK)&&!(tf&&p.closest('.seg')))L_.push(n)}});
+ L_.forEach(n=>{const d=document.createElement('span');d.innerHTML=words_(n.data).replace(/<(\/?)span/g,'<$1x-w');/* its own tag: the styles of span in headings and answers must not touch it */n.replaceWith(...d.childNodes)})}
+/* the dictionary panel: write a word you hear, or tap a word anywhere, also inside an answer */
+const dictBtn=()=>'<button class="dbtn" data-w-dict aria-expanded="false" aria-label="Add a word to NOEON Words" title="Add a word to NOEON Words">+&nbsp;Word</button>';
+const WHINT=id=>testOpen(id)?'':'<p class="small whint">A new word? Tap it in any task and add it to NOEON Words. The translation stays hidden until you ask for it. For a word you hear, or a word inside an answer, press <b>+&nbsp;Word</b> at the top of the page.</p>';
+function dopen(){wclose();DICT=true;document.body.classList.add('dict');document.querySelectorAll('[data-w-dict]').forEach(b=>b.setAttribute('aria-expanded','true'));
+ const p=wpop();p.querySelector('.wf').innerHTML='<label for="wq">Add a word to NOEON Words</label><div><input id="wq" lang="en" maxlength="60" placeholder="Write a word you hear" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="btn sm" data-w-find>Find</button></div><p class="small">Or tap any word on the page. While this panel is open, a tap on a word in an answer opens the word and does not choose the answer.</p><button class="cl" data-w-close aria-label="Close">✕</button>';
+ if(matchMedia('(hover:hover)').matches)p.querySelector('#wq').focus()}
+function dfind(){const i=document.getElementById('wq');if(!i)return;const w=i.value.replace(/[’‘]/g,"'").replace(/\s+/g,' ').replace(/^[^A-Za-zÀ-ÿ]+|[^A-Za-zÀ-ÿ]+$/g,'');
+ if(!w){WP=null;wpop().querySelector('.wb').innerHTML=i.value.trim()?'<span class="muted" role="status">Write the word in English.</span>':'';i.focus();return}
+ document.querySelectorAll('.wsel').forEach(x=>x.classList.remove('wsel'));wfind(w,w,'')}
+document.addEventListener('click',ev=>{if(!DICT)return;const w=ev.target.closest('.ex .w');if(w&&w.closest('label,button')){ev.preventDefault();ev.stopPropagation();wtap(w)}},true);
+document.addEventListener('keydown',ev=>{if(ev.key=='Enter'&&ev.target.id=='wq'){ev.preventDefault();dfind()}});
 document.addEventListener('click',async ev=>{const t=ev.target;
- const sw=t.closest('.stx .w,.stx mark');if(sw){wtap(sw);return}
+ const sw=t.closest('.stx .w,.stx mark,.ex .w,.gbox .w,.intro .w');if(sw&&!sw.closest('label,button')){if(!String(getSelection()).trim())wtap(sw);return}
+ if(t.closest('[data-w-dict]')){DICT?wclose():dopen();return}
+ if(t.closest('[data-w-find]')){dfind();return}
+ if(t.closest('[data-w-show]')){if(WP){WP.hide=false;wdraw()}return}
  if(t.closest('[data-w-close]')){wclose();return}
  const o=t.closest('[data-w-opt]');if(o&&WP){const i=+o.dataset.wOpt;if(WP.sel.has(i)){if(WP.sel.size>1)WP.sel.delete(i)}else WP.sel.add(i);wdraw();const n=document.querySelector(`[data-w-opt="${i}"]`);if(n)n.focus();return}
  const a=t.closest('[data-w-add]');if(a&&WP&&a.closest('#wpop')){const me=WP;a.disabled=true;
   try{const r=await addWord(me.en,[...me.sel].sort((x,y)=>x-y).map(i=>me.opts[i]).join(', '),me.ex);me.msg=r=='have'?'This word was already in NOEON Words.':`Added to NOEON Words, list “${q(B.title)}”.`}catch(e){me.msg=q(nice(e))}if(WP===me)wdraw();refreshWords();return}
  const l=t.closest('[data-w-list]');if(l){const [ch,i]=l.dataset.wList.split('|'),w=chWords(ch)[+i],note=l.closest('li').querySelector('.wst');l.disabled=true;note.textContent='';
   try{const r=await addWord(w[0],w[2],'');refreshWords();if(r=='have'){const n=document.querySelector(`[data-wrow="${ch}|${i}"] .wst`);if(n)n.textContent='It was already in NOEON Words.'}}catch(e){l.disabled=false;note.textContent=nice(e)}return}
- if(WP&&!t.closest('#wpop,#player'))wclose()});
-document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&WP)return wclose();const m=ev.target.closest&&ev.target.closest('.stx mark');if(m&&(ev.key=='Enter'||ev.key==' ')){ev.preventDefault();wtap(m)}});
+ if(WP&&!DICT&&!t.closest('#wpop,#player'))wclose()});
+document.addEventListener('keydown',ev=>{if(ev.key=='Escape'&&(WP||DICT))return wclose();const m=ev.target.closest&&ev.target.closest('.stx mark');if(m&&(ev.key=='Enter'||ev.key==' ')){ev.preventDefault();wtap(m)}});
 
 /* ---------- words of the chapter: added one by one ---------- */
 const chWords=id=>[...(C[id].kw||[]),...(C[id].words||[])];
@@ -1067,10 +1105,10 @@ function home(){const T=B.theme;const row=id=>{const c=C[id],n=/^\d/.test(id),p=
  <div class="list">${ORDER.map(row).join('')}</div>
  <p class="small">For the listening tasks, read the task first, listen once without writing, and then listen again. NS means “not stated”: the chapter does not give this information. Your answers are saved to your account${TEACHERS.length?`, and ${q(TEACHERS.join(', '))} can see them`:''}.</p>
  ${T.credit?`<p class="small">${f(T.credit)}</p>`:''}`}
-function top_(id){const c=C[id];document.getElementById('top').innerHTML=c?`<nav class="top"><div><button class="home" data-go="" aria-label="All chapters"><span class="lng">All chapters</span><span class="sht" aria-hidden="true">‹ ${isNum(id)?id:''}</span></button><span class="secs">${secBar(id)}</span>${dnBtn()}</div></nav>`:''}
+function top_(id){const c=C[id];document.getElementById('top').innerHTML=c?`<nav class="top"><div><button class="home" data-go="" aria-label="All chapters"><span class="lng">All chapters</span><span class="sht" aria-hidden="true">‹ ${isNum(id)?id:''}</span></button><span class="secs">${secBar(id)}</span>${testOpen(id)?'':dictBtn()}${dnBtn()}</div></nav>`:''}
 function testBox(){const es=C.FT.secs[0].ex;if(!ftDone())return '';let r=0,t=0;es.forEach(e=>{const m=marks(e);fields(e).forEach(x=>{t++;if(m[x.k])r++})});const g=r>=t*.9?'Excellent':r>=t*.75?'Good':r>=t*.6?'Satisfactory':'Go back to the reviews and try again';return `<div class="result" id="res"><strong>${r} out of ${t}</strong>${g}. The correct answers are shown below.</div>`}
 function chap(id){const c=C[id],n=/^\d/.test(id);top_(id);const k=ORDER.indexOf(id);
- return `<h1>${n?`<span class="num">${id}</span>`:''}${f(c.title)}</h1>${tabsHTML(id,'x')}<p class="intro">${f(c.intro)}</p>${secMap(id)}${listenCard(id)}${id=='FT'?testBox():''}`+c.secs.map(s=>`${s.title?`<h2 id="s-${s.k}"${s.k=='while'&&hasAudio(id)?' class="hw"':''}>${s.title}${s.k=='grammar'?': '+f(c.grammar[0].toLowerCase()+c.grammar.slice(1)):''}${s.k=='while'&&hasAudio(id)?`<button class="btn q sm" data-a="aplay" data-ch="${id}">Play the chapter</button>`:''}${s.k=='star'?STARH:''}</h2>${s.k=='star'?STARP():''}`:''}${s.box?`<div class="gbox"><h4>${f(s.box.t)}</h4><ul>${s.box.i.map(x=>`<li>${f(x)}</li>`).join('')}</ul></div>`:''}${s.ex.map(exHTML).join('')}${s.k=='vocab'?wordsBox(id):''}`).join('')
+ return `<h1>${n?`<span class="num">${id}</span>`:''}${f(c.title)}</h1>${tabsHTML(id,'x')}<p class="intro">${f(c.intro)}</p>${secMap(id)}${listenCard(id)}${WHINT(id)}${id=='FT'?testBox():''}`+c.secs.map(s=>`${s.title?`<h2 id="s-${s.k}"${s.k=='while'&&hasAudio(id)?' class="hw"':''}>${s.title}${s.k=='grammar'?': '+f(c.grammar[0].toLowerCase()+c.grammar.slice(1)):''}${s.k=='while'&&hasAudio(id)?`<button class="btn q sm" data-a="aplay" data-ch="${id}">Play the chapter</button>`:''}${s.k=='star'?STARH:''}</h2>${s.k=='star'?STARP():''}`:''}${s.box?`<div class="gbox"><h4>${f(s.box.t)}</h4><ul>${s.box.i.map(x=>`<li>${f(x)}</li>`).join('')}</ul></div>`:''}${s.ex.map(exHTML).join('')}${s.k=='vocab'?wordsBox(id):''}`).join('')
  +(id=='FT'?`<div class="act" style="padding:0">${ftDone()?'<button class="btn q" data-a="ftreset">Take the test again</button>':'<button class="btn" data-a="finish">Finish the test</button><span class="score" id="warn" role="status"></span>'}</div>`:'')
  +`<div class="nav">${k?`<button class="btn q" data-go="${ORDER[k-1]}">Previous: ${f(C[ORDER[k-1]].title)}</button>`:'<span></span>'}${k<ORDER.length-1?`<button class="btn" data-go="${ORDER[k+1]}">Next: ${f(C[ORDER[k+1]].title)}</button>`:''}</div>`}
 function check(id){const e=E[id],s=st(id),fs=fields(e);s.done=true;s.show=false;s.att=(s.att||0)+1;
@@ -1087,12 +1125,12 @@ async function render(){let id=decodeURIComponent(location.hash.slice(1));wclose
  if(id=='t'||id.startsWith('t/')||id=='l'||id.startsWith('l/')){if(PROF.role!='teacher'){location.hash='';return}const r=route(id);if(r!==id)history.replaceState(null,'','#'+r);return lRender(r)}
  document.body.classList.remove('wide','tbar','root');
  const tx=id.match(/^(\d+)\/text$/);
- if(tx&&C[tx[1]]){top_('');document.getElementById('top').innerHTML='<nav class="top"><div><button class="home" data-go="">All chapters</button>'+dnBtn()+'</div></nav>';if(!TXT[tx[1]])app.innerHTML='<p class="muted">Loading the chapter…</p>';const h=await sText(tx[1]);if(decodeURIComponent(location.hash.slice(1))!==id)return;app.innerHTML=h;syncCards();return}
+ if(tx&&C[tx[1]]){top_('');document.getElementById('top').innerHTML='<nav class="top"><div><button class="home" data-go="">All chapters</button>'+dictBtn()+dnBtn()+'</div></nav>';if(!TXT[tx[1]])app.innerHTML='<p class="muted">Loading the chapter…</p>';const h=await sText(tx[1]);if(decodeURIComponent(location.hash.slice(1))!==id)return;app.innerHTML=h;syncCards();return}
  if(C[id])try{localStorage.setItem(lastKey(),JSON.stringify({b:BOOK,c:id}))}catch(e){}
- app.innerHTML=C[id]?chap(id):home();syncCards();spy();document.querySelectorAll('[data-bank]').forEach(used)}
+ app.innerHTML=C[id]?chap(id):home();if(C[id])wrapWords(app);syncCards();spy();document.querySelectorAll('[data-bank]').forEach(used)}
 function go(id){id=route(id);const cur=location.hash.slice(1),keep=!BOOK&&id.startsWith('t/s/')&&cur.startsWith('t')&&innerWidth>900,same=false;if(cur===id){render()}else{try{history[same?'replaceState':'pushState'](null,'','#'+id)}catch(e){location.hash=id}render()}if(!keep){scrollTo(0,0);app.focus({preventScroll:true})}}
 addEventListener('popstate',render);addEventListener('hashchange',render);
-function redraw(id){const o=document.getElementById('x'+id);const t=document.createElement('div');t.innerHTML=exHTML(E[id]);o.replaceWith(t.firstElementChild);const n=document.getElementById('x'+id),b=n.querySelector('[data-bank]');if(b)used(b);const a=n.querySelector('[data-a="check"]');if(a)a.focus({preventScroll:true})}
+function redraw(id){const o=document.getElementById('x'+id);const t=document.createElement('div');t.innerHTML=exHTML(E[id]);wrapWords(t.firstElementChild);o.replaceWith(t.firstElementChild);const n=document.getElementById('x'+id),b=n.querySelector('[data-bank]');if(b)used(b);const a=n.querySelector('[data-a="check"]');if(a)a.focus({preventScroll:true})}
 function used(b){const s=b.closest('.ex'),vals=[...s.querySelectorAll('input.gap')].map(i=>norm(i.value));b.querySelectorAll('button').forEach(x=>x.classList.toggle('used',vals.includes(norm(x.dataset.w))))}
 let last=null,arm=0;
 document.addEventListener('focusin',e=>{if(e.target.matches('input.gap'))last=e.target});
