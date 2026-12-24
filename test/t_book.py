@@ -10,7 +10,7 @@ def rep(a,b):
 rep("[B.meta,M2]","[B.meta,...OB.map(b=>b.book)]")
 rep("{book:'gladiator',part:'teacher',data:B.teacher}]","{book:'gladiator',part:'teacher',data:B.teacher},...OB.flatMap(b=>[{book:b.book.slug,part:'main',data:b.main},{book:b.book.slug,part:'teacher',data:b.teacher}])]")
 rep("reader_texts:()=>B.texts.map(t=>({book:'gladiator',ch:t.n,data:t}))","reader_texts:()=>[...B.texts.map(t=>({book:'gladiator',ch:t.n,data:t})),...OB.flatMap(b=>b.texts)]")
-rep("reader_access:[]","reader_access:['gladiator','frankenstein','perseus','jane-eyre','life-exchange','count-vlad','dorian-gray','orpheus'].map(b=>({book:b,student_id:'s0',open:true,opens_at:'2026-01-01T00:00:00Z',texts:[1,2]}))")
+rep("reader_access:[]","reader_access:['gladiator','frankenstein','perseus','jane-eyre','life-exchange','count-vlad','dorian-gray','orpheus','iron-mask'].map(b=>({book:b,student_id:'s0',open:true,opens_at:'2026-01-01T00:00:00Z',texts:[1,2]}))")
 DEEP=r'''()=>{let n=0,alts=0,r=[];for(const e of Object.values(E)){if(!AUTO(e))continue;
       const fs=fields(e);n+=fs.length;
       fs.forEach(x=>{const it=e.items[x.i];const g=it.s&&it.s[+x.k.split('.')[1]];
