@@ -47,7 +47,7 @@ async function rRender(id){const p=id.split('/');gnav('t');if(!LINKS)app.innerHT
  try{await loadLinks();if(decodeURIComponent(location.hash.slice(1)||'t')!==id)return;
   if(p[1]=='lib'){sec='t/lib';h=rLib()}else if(p[1]=='invite'){sec='t/invite';h=tInvite()}else h=await rStudentsPage(p[1]=='s'?p[2]:'',p[3])}
  catch(e){app.innerHTML=`<p class="err">${q(nice(e))}</p><p><button class="btn" data-a="trefresh">Try again</button></p>`;return}
- if(decodeURIComponent(location.hash.slice(1)||'t')!==id)return;gnav(sec);const y=(document.querySelector('.stl .sl')||{}).scrollTop||0;app.innerHTML=h;filterSt();const l=document.querySelector('.stl .sl');if(l)l.scrollTop=y}
+ if(decodeURIComponent(location.hash.slice(1)||'t')!==id)return;gnav(sec);const y=(document.querySelector('.stl .sl')||{}).scrollTop||0;app.innerHTML=h;filterSt();const l=document.querySelector('.stl .sl');if(l)l.scrollTop=y;const k=document.querySelector('.bks [aria-current]');if(k)k.parentNode.scrollLeft=k.offsetLeft-k.parentNode.offsetLeft-16}
 
 /* ---------- inside a book: who can read a text ---------- */
 let WHO=false;document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.who'))WHO=e.target.open},true);
